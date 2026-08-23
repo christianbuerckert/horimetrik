@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.27.1, 23. August 2026, Linkfix — Buch-PDFs wieder unter kanonischem Namen
+
+- Die Buch-PDFs waren nach der Veröffentlichung in „buch 07-2027.pdf"
+  bzw. „book 07-2027.pdf" umbenannt worden — damit zeigten die
+  kanonischen Links (README, OEIS-Entwürfe, Webseite) auf 404.
+  `buch/main.pdf` und `book/main.pdf` wiederhergestellt; die
+  datierten Kopien bleiben (Muster wie `paper/`), Jahres-Tippfehler
+  korrigiert (07-2027 → 07-2026)
+
 ## 0.27, 14. Juli 2026, VERÖFFENTLICHUNG — GitHub-Repo, OEIS einreichfertig, englische Ausgabe
 
 - **Repo öffentlich** (github.com/christianbuerckert/horimetrik):
