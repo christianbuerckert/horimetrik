@@ -71,3 +71,15 @@ open Horimetrik
 #print axioms Hori.frac_eq_digit_sum
 #print axioms nonvacuous
 #print axioms exactly_two_worlds
+
+-- Basen (allgemeine Basisfolgen, S48 Punkt 1)
+#print axioms Basen.eq_of_evb_eq
+#print axioms Basen.evb_lt_size
+#print axioms Basen.not_exists_fracCarriedAdd
+#print axioms Basen.side_fidelity_B_two_instances
+#print axioms Basen.side_fidelity_B_noncomm
+#print axioms Basen.side_fidelity_struct_frac
+#print axioms Basen.equivHori_val
+#print axioms Basen.equivHori_size
+#print axioms Basen.equivHori_frac
+#print axioms Basen.equivHori_u

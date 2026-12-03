@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.31, 3. Dezember 2026, Seitentreue für beliebige Basen in Lean
+
+- **Neu `lean/Horimetrik/Basen.lean`:** der Horiraum für jede
+  Basisfolge b_j ≥ 2, mit Eindeutigkeit der Darstellung und V_n < B_n
+- **S48 Punkt 1 bewiesen** (Lean): Für jede Basisfolge gibt es kein
+  bruchgetragenes ⊕; Gestalt-⊕ mit Wert-⊗ scheitert an zwei Instanzen;
+  Gestalt-⊕ mit Bruch-⊗ ist nie linksdistributiv
+- **Brücke zum Buch:** Das Fakultätssystem ist der Fall b_j = j+1
+  (`equivHori`, Werte, Brüche und Horizontgrößen erhalten)
+- Review der Aussagen durch Fable: passt; Bruch-Fall hängt nur an b_1,
+  (B)-Fall nur an b_2
+- Lean prüft jetzt 55 Sätze, alle nur auf Standardaxiomen
+
 ## 0.30, 3. Dezember 2026, Allgemeine Basisfolgen (Arbeitsstand)
 
 - **Neues Arbeitsdokument `basen.md`:** Horimetrik für beliebige

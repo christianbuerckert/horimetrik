@@ -128,9 +128,33 @@ bruchgetragen ist (vermutlich nur bei im Wesentlichen konstanter
 Basis)? Zu prüfen an $2,3,2,3,\ldots$ und an unbeschränkten Folgen mit
 endlichem $\liminf$.
 
-**Nächster Schritt:** `lean/Horimetrik/Basen.lean`, also
-$\mathcal H^b$ für beliebiges `b : ℕ → ℕ` mit `2 ≤ b j`, Eindeutigkeit
-der Darstellung, dann Punkt 1 des Hauptsatzes.
+**Lean (03.12.2026):** `lean/Horimetrik/Basen.lean` formalisiert
+$\mathcal H^b$ für jede Basisfolge mit $b_j\ge2$ ($j\ge1$) und beweist:
+- die Eindeutigkeit der Darstellung und $V_n<B_n$ (`eq_of_evb_eq`,
+  `evb_lt_size`);
+- Punkt 1 vollständig:
+  - kein bruchgetragenes ⊕ (`not_exists_fracCarriedAdd`, Zeuge ist die
+    Maximalziffer von $H_1$);
+  - Gestalt-⊕ mit Wert-⊗ scheitert an den zwei Instanzen mit
+    $a=(2;\,b_2-1,\,1)$ (`side_fidelity_B_two_instances`);
+  - Gestalt-⊕ mit Bruch-⊗ ist nie linksdistributiv
+    (`side_fidelity_struct_frac`). Gebraucht werden die $b_1-1$
+    Instanzen $u\otimes(e_m\oplus u)$, im Fakultätssystem also eine.
+- Das Fakultätssystem ist genau der Fall $b_j=j+1$: `equivHori`
+  identifiziert $\mathcal H^{(j+1)}$ mit dem $\mathcal H$ des Buchs, samt
+  Werten, Brüchen, $B_n=(n+1)!$ und der Eins $u$.
+
+Review (Fable, 03.12.2026): Die Aussagen treffen Punkt 1 genau. Dazu
+eine Beobachtung: Der Bruch-Fall hängt nur an $b_1$, der (B)-Fall nur an
+$b_2$. Für den Bruch-Fall genügt jedes Vielfache $m\ge b_1$ der Eins.
+Mit der Verdopplungskette $d_{i+1}=d_i\oplus d_i$ reichen deshalb
+$\lceil\log_2 b_1\rceil$ Instanzen statt $b_1-1$. Das ist auf Papier
+gerechnet, nicht in Lean. Ob eine feste Zahl von Instanzen reicht, ist
+offen.
+
+**Nächster Schritt:** Punkt 2 (Wert-⊕ mit Gestalt-⊗ genau dann
+linksdistributiv, wenn $(b_j)_{j\ge2}$ konstant ist) und Punkt 3
+($b_j\to\infty$ ⇒ Wert-⊕ mit Bruch-⊗ nie linksdistributiv) in Lean.
 
 ## Testfamilien
 

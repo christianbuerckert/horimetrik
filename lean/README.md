@@ -31,6 +31,7 @@ Die IDs verweisen auf das Ergebnisregister [`REGISTER.md`](../REGISTER.md).
 | S45 | **Ein-Punkt-Prinzip:** ist $k\cdot A$ in $H_T$ darstellbar und $A(T+1)=k\ge1$, so ist $A=k$ | `const_of_one_point` | `Basic` |
 | S46 | Endliche Zeugen: S30 scheitert an einer Distributivitäts-Instanz, S31 an zweien | `side_fidelity_struct_frac_one_instance`, `side_fidelity_B_two_instances` | `Trilogie`, `Seitentreue` |
 | S47 | **Genau zwei Rechenwelten** in einem Satz; alle Trageeigenschaften einzeln erfüllbar (die Unmöglichkeitssätze sind nicht leer) | `exactly_two_worlds`, `nonvacuous` | `Koordinaten` |
+| S48, Punkt 1 | **Beliebige Basisfolgen** $b_j\ge2$: Eindeutigkeit der Darstellung, $V_n<B_n$; kein bruchgetragenes ⊕; Gestalt-⊕ mit Wert-⊗ scheitert an zwei Instanzen, ist also nie beidseitig distributiv; Gestalt-⊕ mit Bruch-⊗ nie linksdistributiv; das Fakultätssystem ist der Fall $b_j=j+1$ | `Basen.eq_of_evb_eq`, `Basen.evb_lt_size`, `Basen.not_exists_fracCarriedAdd`, `Basen.side_fidelity_B_two_instances`, `Basen.side_fidelity_B_noncomm`, `Basen.side_fidelity_struct_frac`, `Basen.equivHori` | `Basen` |
 
 Alle Sätze hängen nur an den drei Standardaxiomen von Lean/Mathlib
 (`propext`, `Classical.choice`, `Quot.sound`); das prüft
@@ -99,6 +100,14 @@ lesen. Die Übersetzung trifft diese Entscheidungen:
   Kommutativität nur $u\otimes g=g\otimes u$. Für die Fälle mit
   wertgetragenem ⊕ (S18 A, S29) wird vermutet, dass es solche endlichen
   Zeugen nicht gibt (V14 in [`conjectures.md`](../conjectures.md)).
+- **Seitentreue gilt nicht nur für Fakultäten (S48).** Für jede
+  Basisfolge $b_j\ge2$ scheitern die Mischfälle mit gestaltgetragenem ⊕
+  (`Basen.lean`): Wert-⊗ an den zwei Instanzen
+  $u\otimes(a\oplus a)=(u\otimes a)\oplus(u\otimes a)=(u\oplus u)\otimes a$
+  mit $a=(2;\,b_2-1,\,1)$, Bruch-⊗ an $b_1-1$ Instanzen der
+  Linksdistributivität. Der Buchzeuge $g=X$ funktioniert nur, weil
+  $b_1=2$ ist. Die übrigen Punkte von S48 (affine Rekursion, genau zwei
+  Welten) sind noch Papierbeweise.
 - **Erratum im Buch** (Anhang J, Beweis von S44): „die Ziffern oberhalb
   Position $r$ sind erzwungen null“ ist falsch herum; erzwungen null sind
   die führenden Positionen $i\le n-r$. Die Zählung $r\cdot r!$ stimmt.
@@ -130,7 +139,10 @@ the **side-fidelity theorem** in all its forms (S18, S31) including the
 three-sided version with the fraction identity (S29, S30), the whole
 classification as one theorem (`exactly_two_worlds`, with a proof that
 the hypotheses are not vacuous), and the inversion-sequence picture
-(S44: Lehmer code, level counts $r\cdot r!$ on $S_{n+1}$).
+(S44: Lehmer code, level counts $r\cdot r!$ on $S_{n+1}$), and the
+mixed cases with structure-carried ⊕ for **arbitrary base sequences**
+$b_j\ge2$ (`Basen.lean`, S48 point 1): side fidelity is not a property of
+factorials but of every mixed-radix system.
 Every theorem depends only on `propext`, `Classical.choice` and
 `Quot.sound`. To check that the right things are proved, read
 `Horimetrik/Basic.lean` and the theorem statements; the translation
