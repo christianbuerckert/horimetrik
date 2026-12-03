@@ -12,3 +12,6 @@ import Horimetrik.GoodsteinLaenge
 import Horimetrik.GoodsteinWachstum
 import Horimetrik.GoodsteinSatz
 import Horimetrik.GoodsteinSchranke
+import Horimetrik.GoodsteinSchwelle
+import Horimetrik.GoodsteinHardy
+import Horimetrik.Erblich

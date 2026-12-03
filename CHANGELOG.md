@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.35, 4. Dezember 2026, Goodstein: Schwelle, Hardy-Hierarchie, erbliche Fassung
+
+- **Neues Arbeitsdokument `goodstein.md`** mit dem Stand zu Länge und
+  Enden der Hori-Goodstein-Folgen
+- **S54 Schwelle** (Lean): Falle im festen Horizont; logarithmische
+  Basen geben primitiv-rekursiv beschränkte Längen, obwohl sie
+  unbeschränkt sind. Eine frühere Vermutung („unbeschränkt genügt“)
+  ist damit widerlegt; das Gegenbeispiel schlug GPT vor
+- **S55 Hardy-Hierarchie** (Lean): Der Endhorizont ist genau die
+  Hardy-Hierarchie zu Fundamentalfolgen mit den Basen als Faktor
+- **S56 erbliche Norm bis ε₀** (Lean): endliche Kugeln 1, 2, 6, 192;
+  erbliche Folgen enden; altes System eingebettet. Die Norm schlug GPT
+  vor
+- **S57, S58** (Papierbeweise, nicht gegengelesen): Phasenübergang
+  über die Wurzelschranke der Basen; PA beweist das Enden aller
+  erblichen Folgen nicht
+- Lean prüft jetzt 93 Sätze
+
 ## 0.34, 3. Dezember 2026, Goodstein-Längen und Ackermann-Wachstum in Lean
 
 - **Längenrekursion in Lean** (`GoodsteinLaenge.lean`): explizite

@@ -34,6 +34,9 @@ Die IDs verweisen auf das Ergebnisregister [`REGISTER.md`](../REGISTER.md).
 | S49 | **Horizonte sind Normkugeln in $\omega^\omega$:** Gestaltordnung = Colex, wohlgeordnet; Wertordnung = Gestaltordnung; Wert = Anzahl kleinerer Gestalten; Einbettung in `Ordinal` unter $\omega^\omega$; Existenz der Darstellung | `Basen.evb_lt_evb_iff`, `Basen.ncard_shapeLt`, `Basen.shapeLt_wellFounded`, `Basen.toOrd_lt_toOrd_iff`, `Basen.toOrd_lt_omega0_opow_omega0`, `Basen.exists_evb_eq` | `Ordnung` |
 | S50 | **Goodstein:** Für jede monoton wachsende Basisfolge endet jede Hori-Goodstein-Folge; explizite Schrittformel; die Längenrekursion $F_d(n)=F_{d-1}^{\,b_{n+2-d}}(n)$ gibt den Endhorizont | `Basen.goodstein`, `Basen.goodstein_fak`, `Basen.goodsteinStep_c`, `Basen.goodsteinLength_unit`, `Basen.goodsteinLength_eq_iterGF` | `Ordnung`, `GoodsteinLaenge` |
 | S53 | **Ackermann-Wachstum:** $A(d,k)+d\le F_d(k+d)<A(3d+1,k+d)$ im Fakultätssystem; jedes $F_d$ primitiv-rekursiv; die Länge entlang der Diagonale übersteigt schließlich jede primitiv-rekursive Funktion | `Basen.ack_add_le_gF`, `Basen.gF_fak_lt_ack_three`, `Basen.nat_primrec_gF_fak`, `Basen.exists_lt_goodsteinLength`, `Basen.not_nat_primrec_goodsteinLength` | `GoodsteinWachstum`, `GoodsteinSchranke`, `GoodsteinSatz` |
+| S54 | **Schwelle:** Falle im festen Horizont; bei logarithmischen Basen sind die Goodstein-Längen primitiv-rekursiv beschränkt, im Fakultätssystem nicht | `Basen.goodsteinLength_le_evb`, `Basen.goodsteinLength_log2_lt`, `Basen.exists_primrec_bound_log2`, `Basen.not_exists_primrec_bound_fak` | `GoodsteinSchwelle` |
+| S55 | **Endhorizont = Hardy-Hierarchie** zu $(\alpha+\omega^{d+1})[n]=\alpha+\omega^d\cdot b_{n+1-d}$, mit Eindeutigkeit | `Basen.gEnd_succ`, `Basen.gEnd_limit`, `Basen.goodsteinLength_eq_gEnd`, `Basen.hardy_unique` | `GoodsteinHardy` |
+| S56 | **Erbliche Norm bis $\varepsilon_0$:** endliche Kugeln (1, 2, 6, 192), erbliche Goodstein-Folgen enden, das alte System ist eingebettet | `Erblich.ball_finite`, `Erblich.ncard_ball_three`, `Erblich.goodstein`, `Erblich.nsigma_ofShape`, `Erblich.ofShape_lt_ofShape_iff` | `Erblich` |
 | S48, Punkt 1 | **Beliebige Basisfolgen** $b_j\ge2$: Eindeutigkeit der Darstellung, $V_n<B_n$; kein bruchgetragenes ⊕; Gestalt-⊕ mit Wert-⊗ scheitert an zwei Instanzen, ist also nie beidseitig distributiv; Gestalt-⊕ mit Bruch-⊗ nie linksdistributiv; das Fakultätssystem ist der Fall $b_j=j+1$ | `Basen.eq_of_evb_eq`, `Basen.evb_lt_size`, `Basen.not_exists_fracCarriedAdd`, `Basen.side_fidelity_B_two_instances`, `Basen.side_fidelity_B_noncomm`, `Basen.side_fidelity_struct_frac`, `Basen.equivHori` | `Basen` |
 
 Alle Sätze hängen nur an den drei Standardaxiomen von Lean/Mathlib
@@ -151,7 +154,12 @@ horizon, and that Goodstein sequences for non-decreasing mixed bases
 terminate (S49, S50). The `Goodstein*` files prove their length
 recursion and that in the factorial system the lengths are
 Ackermannian: each fixed degree is primitive recursive, the diagonal
-eventually exceeds every primitive recursive function (S53).
+eventually exceeds every primitive recursive function (S53). Further
+files show that the final horizon is exactly a Hardy hierarchy (S55),
+that unbounded bases alone do not suffice (logarithmic bases give
+primitive recursive lengths, S54), and that the norm extends to the
+ordinals below $\varepsilon_0$ with finite balls and terminating
+hereditary sequences (S56).
 Every theorem depends only on `propext`, `Classical.choice` and
 `Quot.sound`. To check that the right things are proved, read
 `Horimetrik/Basic.lean` and the theorem statements; the translation

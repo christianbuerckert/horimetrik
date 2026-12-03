@@ -113,3 +113,17 @@ open Horimetrik
 #print axioms Basen.ack_add_le_gF_fak_lt_ack
 #print axioms Basen.goodsteinLength_unit_lt_ack
 #print axioms Basen.nat_primrec_gF_fak
+
+-- Schwelle (S54), Hardy-Gesetze (S55), erbliche Norm (S56)
+#print axioms Basen.goodsteinLength_le_evb
+#print axioms Basen.goodsteinLength_log2_lt
+#print axioms Basen.exists_primrec_bound_log2
+#print axioms Basen.not_exists_primrec_bound_fak
+#print axioms Basen.gEnd_limit
+#print axioms Basen.goodsteinLength_eq_gEnd
+#print axioms Basen.hardy_unique
+#print axioms Erblich.ball_finite
+#print axioms Erblich.ncard_ball_three
+#print axioms Erblich.goodstein
+#print axioms Erblich.nsigma_ofShape
+#print axioms Erblich.ofShape_lt_ofShape_iff
