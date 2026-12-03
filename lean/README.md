@@ -31,6 +31,8 @@ Die IDs verweisen auf das Ergebnisregister [`REGISTER.md`](../REGISTER.md).
 | S45 | **Ein-Punkt-Prinzip:** ist $k\cdot A$ in $H_T$ darstellbar und $A(T+1)=k\ge1$, so ist $A=k$ | `const_of_one_point` | `Basic` |
 | S46 | Endliche Zeugen: S30 scheitert an einer Distributivitäts-Instanz, S31 an zweien | `side_fidelity_struct_frac_one_instance`, `side_fidelity_B_two_instances` | `Trilogie`, `Seitentreue` |
 | S47 | **Genau zwei Rechenwelten** in einem Satz; alle Trageeigenschaften einzeln erfüllbar (die Unmöglichkeitssätze sind nicht leer) | `exactly_two_worlds`, `nonvacuous` | `Koordinaten` |
+| S49 | **Horizonte sind Normkugeln in $\omega^\omega$:** Gestaltordnung = Colex, wohlgeordnet; Wertordnung = Gestaltordnung; Wert = Anzahl kleinerer Gestalten; Einbettung in `Ordinal` unter $\omega^\omega$; Existenz der Darstellung | `Basen.evb_lt_evb_iff`, `Basen.ncard_shapeLt`, `Basen.shapeLt_wellFounded`, `Basen.toOrd_lt_toOrd_iff`, `Basen.toOrd_lt_omega0_opow_omega0`, `Basen.exists_evb_eq` | `Ordnung` |
+| S50 | **Goodstein:** Für jede monoton wachsende Basisfolge endet jede Hori-Goodstein-Folge | `Basen.goodstein`, `Basen.goodstein_fak` | `Ordnung` |
 | S48, Punkt 1 | **Beliebige Basisfolgen** $b_j\ge2$: Eindeutigkeit der Darstellung, $V_n<B_n$; kein bruchgetragenes ⊕; Gestalt-⊕ mit Wert-⊗ scheitert an zwei Instanzen, ist also nie beidseitig distributiv; Gestalt-⊕ mit Bruch-⊗ nie linksdistributiv; das Fakultätssystem ist der Fall $b_j=j+1$ | `Basen.eq_of_evb_eq`, `Basen.evb_lt_size`, `Basen.not_exists_fracCarriedAdd`, `Basen.side_fidelity_B_two_instances`, `Basen.side_fidelity_B_noncomm`, `Basen.side_fidelity_struct_frac`, `Basen.equivHori` | `Basen` |
 
 Alle Sätze hängen nur an den drei Standardaxiomen von Lean/Mathlib

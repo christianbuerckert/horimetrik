@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.32, 3. Dezember 2026, Einbettung in bekannte Mathematik
+
+- **Neues Arbeitsdokument `einbettung.md`:** Wo die Horimetrik in der
+  vorhandenen Mathematik ankommt, mit Literaturprüfung, Experimenten
+  und Lean
+- **S49 Ordinalzahlen** (Lean `Ordnung.lean`): Horizonte sind
+  Normkugeln in ω^ω, der Wert ist der Rang, die Gestalt die
+  Ordinalzahl; gilt für jede Basisfolge
+- **S50 Goodstein-Folgen mit gemischter Basis:** Termination in Lean,
+  Längenrekursion, Stufensprung zwischen linearen und exponentiellen
+  Basen (V17)
+- **S51 Burnside-Bild von S_∞** (Harman–Snowden): Gestalt-Halbring
+  und Auswertung als Mengen von Injektionen mit Maß μ_{n+1}; die
+  Horizonte haben dort kein Gegenstück
+- **S52 q-Produktformel** für affin-rekursive Basen; kanonischer Fall
+  zählt Fahnen in Vektorräumen über endlichen Körpern
+- **Informatik:** Das Fakultätssystem ist das Rangsystem von
+  Myrvold–Ruskey (2001); Experimente `programme/experiments_einbettung.py`
+- Review aller Aussagen durch Fable, Befunde eingearbeitet
+- Neue Fragen V16–V18; Lean prüft jetzt 67 Sätze
+
 ## 0.31, 3. Dezember 2026, Seitentreue für beliebige Basen in Lean
 
 - **Neu `lean/Horimetrik/Basen.lean`:** der Horiraum für jede

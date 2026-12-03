@@ -256,3 +256,17 @@ distributiv erfüllbar genau dann, wenn eine zugleich wert- und
 bruchgetragene Multiplikation existiert. Zu prüfen an 2,3,2,3,… und an
 unbeschränkten Folgen mit endlichem liminf. Details in `basen.md`.
 
+
+## V16–V18 — Aus der Einbettung (03.12.2026)
+
+Siehe `einbettung.md`.
+- **V16, großteils beantwortet:** Die Länge der Hori-Goodstein-Folge ist
+  die Hardy-Funktion zu $\lambda[h]=\beta+\omega^{d-1}(h+1-d)$. Offen ist
+  nur, ob sie in das Schema von Buchholz–Cichon–Weiermann bzw.
+  Fernández-Duque–Weiermann (Thm. 7.12) passt.
+- **V17, Stufensprung:** Lineare Basen geben Längen auf Stufe $f_d$,
+  exponentielle auf $f_{d+1}$. Wo liegt die Schwelle? Polynomiale Basen
+  bleiben vermutlich auf Stufe $d$.
+- **V18:** Ein q-Gegenstück zu S51. Auf G-Mengen zerfällt das Produkt
+  nicht in Fahnenbahnen. Gilt die Formel in $\Theta(GL_\infty(\mathbb F_q))$
+  oder mit den Bahnen $\mathrm{Inj}(\mathbb F_q^d,-)$?

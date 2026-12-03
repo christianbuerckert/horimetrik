@@ -83,3 +83,17 @@ open Horimetrik
 #print axioms Basen.equivHori_size
 #print axioms Basen.equivHori_frac
 #print axioms Basen.equivHori_u
+
+-- Ordnung (Gestalten als Ordinalzahlen unter ω^ω, Goodstein)
+#print axioms Basen.shapeLt_wellFounded
+#print axioms Basen.shapeLt_trichotomy
+#print axioms Basen.shapeLt_trans
+#print axioms Basen.evb_lt_evb_iff
+#print axioms Basen.exists_evb_eq
+#print axioms Basen.card_representable
+#print axioms Basen.ncard_shapeLt
+#print axioms Basen.goodsteinStep_shapeLt
+#print axioms Basen.goodstein
+#print axioms Basen.goodstein_fak
+#print axioms Basen.toOrd_lt_toOrd_iff
+#print axioms Basen.toOrd_lt_omega0_opow_omega0

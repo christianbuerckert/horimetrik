@@ -32,3 +32,36 @@
 - **Rook-Theorie** (z. B. arXiv:2312.10855) — fallende Fakultäten
   als Koeffizientenbasis von Rook-Polynomen, Normalordnung in
   Weyl-Algebren. Nachbargebiet für die Brett/Treppen-Geometrie von σ.
+
+## Einbettung (ergänzt 03.12.2026, Details in `einbettung.md`)
+
+- **Buchholz, Cichon, Weiermann:** „A uniform approach to fundamental
+  sequences and hierarchies“, MLQ 40 (1994). Normbasierte
+  Fundamentalfolgen. Die Zählfunktion der Normkugeln kommt dort nur als
+  Endlichkeitsbedingung vor. σ ist vom Max-Typ und erfüllt die
+  additiven Axiome nicht.
+- **Fernández-Duque, Weiermann:** „A walk with Goodstein“, BSL 30
+  (2024), arXiv:2004.09110. Die Länge der schwachen Goodstein-Folge ist
+  genau eine Hardy-Funktion. Fußnote 1 regt Goodstein-Prozesse mit
+  gemischten Basen an, das ist S50. Dass „mixed bases“ so gemeint ist,
+  ist unsere Deutung. Meskens–Weiermann 2015 (dort zitiert) ist
+  ungelesen.
+- **Harman, Snowden:** „Oligomorphic groups and tensor categories“,
+  arXiv:2204.04526. Maße $\mu_t(\Omega^{[d]})=t^{\underline d}$; der Ring
+  $\Theta(S)$ des universellen Maßes ist der Ring der ganzwertigen
+  Polynome (Thm. 14.4); der Burnside-Ring (Abschn. 3.5) ist größer. Die
+  Übersetzung ist S51, ohne Gegenstück für die Horizonte.
+- **Church, Ellenberg, Farb:** FI-Moduln, arXiv:1204.4533. Dort gilt
+  $\dim M(d)=n^{\underline d}$, die Tensorzerlegung folgt aus Prop. 2.3.6.
+- **Elliott:** „Newton basis relations …“, INTEGERS 14 (2014) #A38,
+  Thm. 1.5/1.6. Die Strukturkonstanten haben genau dann
+  q-Multinomialform, wenn die Knoten aus Iteration von $qX+r$
+  entstehen. S52 ist vermutlich dieser Satz in anderer Normierung.
+- **Myrvold, Ruskey:** „Ranking and unranking permutations in linear
+  time“, IPL 79 (2001). `unrank1` rechnet genau im Hori-System, die
+  Ziffern sind die Fisher-Yates-Wahlen. OEIS A060117/A060118 nehmen
+  bewusst `unrank2`.
+- **Duda:** ANS, arXiv:1311.2540. **Townsend:** arXiv:2001.09186. ANS
+  arbeitet als LIFO am niedrigstwertigen Ende, arithmetische Codierung
+  als FIFO am höchstwertigen Ende. Das ist nur eine Analogie zu Wert und
+  Bruch.
