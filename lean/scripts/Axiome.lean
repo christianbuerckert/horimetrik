@@ -46,6 +46,7 @@ open Horimetrik
 #print axioms side_fidelity_A
 #print axioms side_fidelity_B
 #print axioms side_fidelity_B_noncomm
+#print axioms side_fidelity_B_two_instances
 #print axioms side_fidelity_B_three_instances
 #print axioms side_fidelity_B_pair
 

@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.30, 3. Dezember 2026, Allgemeine Basisfolgen (Arbeitsstand)
+
+- **Neues Arbeitsdokument `basen.md`:** Horimetrik für beliebige
+  gemischte Basen b = (b_1, b_2, …). Frage: Gilt die Seitentreue nur
+  im Fakultätssystem?
+- **Experimente** (`programme/experiments_basen.py`, Ergebnisse in
+  `daten/basen/`): zehn Familien von j+1 bis periodisch; Spaltung,
+  Totalität der Gestaltaddition, Gestaltprodukt, Suche nach endlichen
+  Zeugen mit sauberer Rückverfolgung; Fakultäts-Kontrolle stimmt
+- **Hauptsatz-Vorschlag** (S48, Papierbeweise von Fable, Lean steht
+  aus): Bei b_j → ∞ ist kein gemischtes System distributiv; genau zwei
+  Rechenwelten gibt es genau dann, wenn b unbeschränkt und
+  affin-rekursiv ist (b_n = α + q·b_{n−1}); das Fakultätssystem ist der
+  einfachste Fall. Im Dezimalsystem ist Wert-⊕ mit Bruch-⊗ distributiv
+  (Festkommaarithmetik)
+- **S46 verschärft:** S31 scheitert schon an zwei Instanzen
+  (`side_fidelity_B_two_instances`, Lean); `side_fidelity_B_noncomm`
+  folgt daraus in einer Zeile
+- **V13 beantwortet:** σ ist unter dem Lehmer-Code die
+  Fixpunkt-Präfix-Statistik (exhaustiv bis S_8)
+- V14 experimentell gestützt; V15′ neu
+
 ## 0.29, 3. Dezember 2026, Ein-Punkt-Prinzip und endliche Zeugen (aus dem Review der Formalisierung)
 
 - **Review der Lean-Formalisierung** durch Fable (Anthropic): keine

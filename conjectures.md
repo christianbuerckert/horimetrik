@@ -240,3 +240,19 @@ der Sprache der Permutationen eine Umbenennung; die Substanz der
 Horimetrik liegt im Zusammenspiel der Identitäten unter Arithmetik,
 nicht in σ selbst.
 
+## V14 — experimentell gestützt (03.12.2026)
+
+Die Rechnerexperimente zu allgemeinen Basisfolgen (`basen.md`,
+`programme/experiments_basen.py`) finden für Fall (A) in allen vier
+Familien mit Gestaltprodukt (j+1, j+2, 2j, 2^j) erfüllende Belegungen
+der Kettenmengen mit k ≤ 6, m ≤ 5. Die Wertseite hat dort also keine
+kleinen endlichen Zeugen.
+
+## V15′ — Wert-⊕ mit Bruch-⊗ (offen, 03.12.2026)
+
+Im Dezimalsystem ist Wert-⊕ mit Bruch-⊗ distributiv
+(Festkommaarithmetik), bei b_j → ∞ nie (Fable, Skizze). Vermutung:
+distributiv erfüllbar genau dann, wenn eine zugleich wert- und
+bruchgetragene Multiplikation existiert. Zu prüfen an 2,3,2,3,… und an
+unbeschränkten Folgen mit endlichem liminf. Details in `basen.md`.
+

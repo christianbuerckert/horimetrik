@@ -1,0 +1,758 @@
+Seitentreue für allgemeine Basisfolgen — experiments_basen.py, 03.12.2026
+Parameter: N_ALG=40, N_REP=1000, K=12, Grad<=3, d,e<=4, Budget=1500000 Suchknoten je Menge
+Notation: Element (h|Gestalt|Wert); X^d steht für das Gewicht W_h(d).
+Zeugensuche: E = erfüllbar (Zeuge), U = unerfüllbar für alle Horizonte <= N_max, ? = Budget erschöpft, - = entfällt
+0. Selbsttest (N_max=8): CBJ-Suche und schlichtes Backtracking stimmen in 33 Fällen überein, 0 Abweichungen; schlicht nicht zu Ende gerechnet (Budget): 1
+
+==============================================================================
+Fakultät: b_j = j+1;  b_1..b_12 = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];  N_max = 60
+==============================================================================
+1. Spaltung: ja: c=X, V_2=3, V_3=4.  Z überall definiert: ja (b monoton)
+2. Gestalt-⊕: 28561 darstellbare Gestalten (Koeff.<= 12, Grad<= 3), Summe nicht darstellbar (n<= 1000) bei 0/815730721 Paaren = 0.0000  [Gegenprobe K=3 vollständig: 0/65536 ok]
+3. Gestaltprodukt W(d)W(e) = sum alpha_k W(k), geprüft auf n = d+e .. 40:
+     W1·W1 = W2 + W1  (gilt ab n=2)
+     W1·W2 = W3 + 2·W2  (gilt ab n=3)
+     W1·W3 = W4 + 3·W3  (gilt ab n=4)
+     W1·W4 = W5 + 4·W4  (gilt ab n=5)
+     W2·W2 = W4 + 4·W3 + 2·W2  (gilt ab n=4)
+     W2·W3 = W5 + 6·W4 + 6·W3  (gilt ab n=5)
+     W2·W4 = W6 + 8·W5 + 12·W4  (gilt ab n=6)
+     W3·W3 = W6 + 9·W5 + 18·W4 + 6·W3  (gilt ab n=6)
+     W3·W4 = W7 + 12·W6 + 36·W5 + 24·W4  (gilt ab n=7)
+     W4·W4 = W8 + 16·W7 + 72·W6 + 96·W5 + 24·W4  (gilt ab n=8)
+   => abgeschlossen (eindeutig, alpha in N)
+4. Zeugensuche, alle Horizonte <= N_max = 60
+   Blätter: u=(1|1|1), g=(2|X|3), g'=(2|X|3)  (g' = g)
+   Fall (B): ⊕ gestaltgetragen, ⊗ wertgetragen
+    (i)   S31, 3 Instanzen: unerfüllbar für alle Horizonte <= 60 (3 Instanzen, 71 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (2 Instanzen):
+          u⊗(g⊕g) = (u⊗g)⊕(u⊗g)
+          (u⊕u)⊗g = (u⊗g)⊕(u⊗g)
+    (ii)  Paar: 3 links + u⊗g=g⊗u: unerfüllbar für alle Horizonte <= 60 (4 Instanzen, 84 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (3 Instanzen):
+          u⊗(g⊕g) = (u⊗g)⊕(u⊗g)
+          g⊗(u⊕u) = (g⊗u)⊕(g⊗u)
+          u⊗g = g⊗u
+    (iii) alle links/rechts über E={u,g,u⊕u,g'}: unerfüllbar für alle Horizonte <= 60 (54 Instanzen, 71 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (2 Instanzen):
+          u⊗(g⊕g) = (u⊗g)⊕(u⊗g)
+          (u⊕u)⊗g = (u⊗g)⊕(u⊗g)
+   KONTROLLE Fakultät: (i) und (ii) unerfüllbar wie in Lean bewiesen: bestanden
+   Fall (A): ⊕ wertgetragen, ⊗ gestaltgetragen
+    (a) Kette k<=3 (3 Konstanten), m<=2, + g: ERFÜLLBAR (8 Instanzen, 329 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (2|2|2)
+        u⊗(u⊕u) = (2|2|2)
+        u⊗u = (1|1|1)
+        k2⊗(u⊕u) = (4|4|4)
+        k2⊗u = (2|2|2)
+        (k2⊗u)⊕(k2⊗u) = (4|4|4)
+        k3⊗(u⊕u) = (6|6|6)
+        k3⊗u = (3|3|3)
+        (k3⊗u)⊕(k3⊗u) = (6|6|6)
+        g⊗(u⊕u) = (4|2X|10)
+        g⊗u = (4|X|5)
+        (g⊗u)⊕(g⊗u) = (4|2X|10)
+        (u⊕u)⊕u = (3|3|3)
+        u⊗((u⊕u)⊕u) = (3|3|3)
+        k2⊗((u⊕u)⊕u) = (6|6|6)
+        (k2⊗(u⊕u))⊕(k2⊗u) = (6|6|6)
+        k3⊗((u⊕u)⊕u) = (9|9|9)
+        (k3⊗(u⊕u))⊕(k3⊗u) = (9|9|9)
+        g⊗((u⊕u)⊕u) = (4|3X|15)
+        (g⊗(u⊕u))⊕(g⊗u) = (4|3X|15)
+    (b) Kette k<=6 (6 Konstanten), m<=5, + g: ERFÜLLBAR (35 Instanzen, 2825 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (2|2|2)
+        u⊗(u⊕u) = (2|2|2)
+        u⊗u = (1|1|1)
+        k2⊗(u⊕u) = (4|4|4)
+        k2⊗u = (2|2|2)
+        (k2⊗u)⊕(k2⊗u) = (4|4|4)
+        k3⊗(u⊕u) = (6|6|6)
+        k3⊗u = (3|3|3)
+        (k3⊗u)⊕(k3⊗u) = (6|6|6)
+        k4⊗(u⊕u) = (8|8|8)
+        k4⊗u = (4|4|4)
+        (k4⊗u)⊕(k4⊗u) = (8|8|8)
+        k5⊗(u⊕u) = (10|10|10)
+        k5⊗u = (5|5|5)
+        (k5⊗u)⊕(k5⊗u) = (10|10|10)
+        k6⊗(u⊕u) = (12|12|12)
+        k6⊗u = (6|6|6)
+        (k6⊗u)⊕(k6⊗u) = (12|12|12)
+        g⊗(u⊕u) = (7|2X|16)
+        g⊗u = (7|X|8)
+        (g⊗u)⊕(g⊗u) = (7|2X|16)
+        (u⊕u)⊕u = (3|3|3)
+        u⊗((u⊕u)⊕u) = (3|3|3)
+        k2⊗((u⊕u)⊕u) = (6|6|6)
+        (k2⊗(u⊕u))⊕(k2⊗u) = (6|6|6)
+        k3⊗((u⊕u)⊕u) = (9|9|9)
+        (k3⊗(u⊕u))⊕(k3⊗u) = (9|9|9)
+        k4⊗((u⊕u)⊕u) = (12|12|12)
+        (k4⊗(u⊕u))⊕(k4⊗u) = (12|12|12)
+        k5⊗((u⊕u)⊕u) = (15|15|15)
+        (k5⊗(u⊕u))⊕(k5⊗u) = (15|15|15)
+        k6⊗((u⊕u)⊕u) = (18|18|18)
+        (k6⊗(u⊕u))⊕(k6⊗u) = (18|18|18)
+        g⊗((u⊕u)⊕u) = (7|3X|24)
+        (g⊗(u⊕u))⊕(g⊗u) = (7|3X|24)
+        ((u⊕u)⊕u)⊕u = (4|4|4)
+        u⊗(((u⊕u)⊕u)⊕u) = (4|4|4)
+        k2⊗(((u⊕u)⊕u)⊕u) = (8|8|8)
+        (k2⊗((u⊕u)⊕u))⊕(k2⊗u) = (8|8|8)
+        k3⊗(((u⊕u)⊕u)⊕u) = (12|12|12)
+        (k3⊗((u⊕u)⊕u))⊕(k3⊗u) = (12|12|12)
+        k4⊗(((u⊕u)⊕u)⊕u) = (16|16|16)
+        (k4⊗((u⊕u)⊕u))⊕(k4⊗u) = (16|16|16)
+        k5⊗(((u⊕u)⊕u)⊕u) = (20|20|20)
+        (k5⊗((u⊕u)⊕u))⊕(k5⊗u) = (20|20|20)
+        k6⊗(((u⊕u)⊕u)⊕u) = (24|24|24)
+        (k6⊗((u⊕u)⊕u))⊕(k6⊗u) = (24|24|24)
+        g⊗(((u⊕u)⊕u)⊕u) = (7|4X|32)
+        (g⊗((u⊕u)⊕u))⊕(g⊗u) = (7|4X|32)
+        (((u⊕u)⊕u)⊕u)⊕u = (5|5|5)
+        u⊗((((u⊕u)⊕u)⊕u)⊕u) = (5|5|5)
+        k2⊗((((u⊕u)⊕u)⊕u)⊕u) = (10|10|10)
+        (k2⊗(((u⊕u)⊕u)⊕u))⊕(k2⊗u) = (10|10|10)
+        k3⊗((((u⊕u)⊕u)⊕u)⊕u) = (15|15|15)
+        (k3⊗(((u⊕u)⊕u)⊕u))⊕(k3⊗u) = (15|15|15)
+        k4⊗((((u⊕u)⊕u)⊕u)⊕u) = (20|20|20)
+        (k4⊗(((u⊕u)⊕u)⊕u))⊕(k4⊗u) = (20|20|20)
+        k5⊗((((u⊕u)⊕u)⊕u)⊕u) = (25|25|25)
+        (k5⊗(((u⊕u)⊕u)⊕u))⊕(k5⊗u) = (25|25|25)
+        k6⊗((((u⊕u)⊕u)⊕u)⊕u) = (30|30|30)
+        ... (17 weitere Einträge)
+
+==============================================================================
+verschoben: b_j = j+2;  b_1..b_12 = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];  N_max = 60
+==============================================================================
+1. Spaltung: ja: c=X, V_2=4, V_3=5.  Z überall definiert: ja (b monoton)
+2. Gestalt-⊕: 28561 darstellbare Gestalten (Koeff.<= 12, Grad<= 3), Summe nicht darstellbar (n<= 1000) bei 0/815730721 Paaren = 0.0000  [Gegenprobe K=3 vollständig: 0/65536 ok]
+3. Gestaltprodukt W(d)W(e) = sum alpha_k W(k), geprüft auf n = d+e .. 40:
+     W1·W1 = W2 + W1  (gilt ab n=2)
+     W1·W2 = W3 + 2·W2  (gilt ab n=3)
+     W1·W3 = W4 + 3·W3  (gilt ab n=4)
+     W1·W4 = W5 + 4·W4  (gilt ab n=5)
+     W2·W2 = W4 + 4·W3 + 2·W2  (gilt ab n=4)
+     W2·W3 = W5 + 6·W4 + 6·W3  (gilt ab n=5)
+     W2·W4 = W6 + 8·W5 + 12·W4  (gilt ab n=6)
+     W3·W3 = W6 + 9·W5 + 18·W4 + 6·W3  (gilt ab n=6)
+     W3·W4 = W7 + 12·W6 + 36·W5 + 24·W4  (gilt ab n=7)
+     W4·W4 = W8 + 16·W7 + 72·W6 + 96·W5 + 24·W4  (gilt ab n=8)
+   => abgeschlossen (eindeutig, alpha in N)
+4. Zeugensuche, alle Horizonte <= N_max = 60
+   Blätter: u=(1|1|1), g=(2|X|4), g'=(2|2X|8)
+   Fall (B): ⊕ gestaltgetragen, ⊗ wertgetragen
+    (i)   S31, 3 Instanzen: ERFÜLLBAR (3 Instanzen, 43 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (1|2|2)
+        (u⊕u)⊕u = (2|3|3)
+        (u⊕u)⊗g = (7|8|8)
+        u⊗g = (3|4|4)
+        (u⊗g)⊕(u⊗g) = (7|8|8)
+        ((u⊕u)⊕u)⊗g = (11|12|12)
+        ((u⊕u)⊗g)⊕(u⊗g) = (11|12|12)
+        g⊕g = (2|2X|8)
+        u⊗(g⊕g) = (7|8|8)
+    (ii)  Paar: 3 links + u⊗g=g⊗u: ERFÜLLBAR (4 Instanzen, 48 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (1|2|2)
+        (u⊕u)⊕u = (2|3|3)
+        u⊗g = (3|4|4)
+        (u⊗g)⊕(u⊗g) = (7|8|8)
+        g⊕g = (2|2X|8)
+        u⊗(g⊕g) = (7|8|8)
+        g⊗(u⊕u) = (7|8|8)
+        g⊗u = (3|4|4)
+        g⊗((u⊕u)⊕u) = (11|12|12)
+        (g⊗(u⊕u))⊕(g⊗u) = (11|12|12)
+    (iii) alle links/rechts über E={u,g,u⊕u,g'}: unerfüllbar für alle Horizonte <= 60 (128 Instanzen, 304 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (2 Instanzen):
+          u⊗(g'⊕g') = (u⊗g')⊕(u⊗g')
+          (u⊕u)⊗g' = (u⊗g')⊕(u⊗g')
+   Fall (A): ⊕ wertgetragen, ⊗ gestaltgetragen
+    (a) Kette k<=3 (3 Konstanten), m<=2, + g: ERFÜLLBAR (8 Instanzen, 150 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (1|2|2)
+        u⊗(u⊕u) = (1|2|2)
+        u⊗u = (1|1|1)
+        k2⊗(u⊕u) = (3|4|4)
+        k2⊗u = (1|2|2)
+        (k2⊗u)⊕(k2⊗u) = (3|4|4)
+        k3⊗(u⊕u) = (5|6|6)
+        k3⊗u = (2|3|3)
+        (k3⊗u)⊕(k3⊗u) = (5|6|6)
+        g⊗(u⊕u) = (3|2X|10)
+        g⊗u = (3|X|5)
+        (g⊗u)⊕(g⊗u) = (3|2X|10)
+        (u⊕u)⊕u = (2|3|3)
+        u⊗((u⊕u)⊕u) = (2|3|3)
+        k2⊗((u⊕u)⊕u) = (5|6|6)
+        (k2⊗(u⊕u))⊕(k2⊗u) = (5|6|6)
+        k3⊗((u⊕u)⊕u) = (8|9|9)
+        (k3⊗(u⊕u))⊕(k3⊗u) = (8|9|9)
+        g⊗((u⊕u)⊕u) = (3|3X|15)
+        (g⊗(u⊕u))⊕(g⊗u) = (3|3X|15)
+    (b) Kette k<=6 (6 Konstanten), m<=5, + g: ERFÜLLBAR (35 Instanzen, 2067 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (1|2|2)
+        u⊗(u⊕u) = (1|2|2)
+        u⊗u = (1|1|1)
+        k2⊗(u⊕u) = (3|4|4)
+        k2⊗u = (1|2|2)
+        (k2⊗u)⊕(k2⊗u) = (3|4|4)
+        k3⊗(u⊕u) = (5|6|6)
+        k3⊗u = (2|3|3)
+        (k3⊗u)⊕(k3⊗u) = (5|6|6)
+        k4⊗(u⊕u) = (7|8|8)
+        k4⊗u = (3|4|4)
+        (k4⊗u)⊕(k4⊗u) = (7|8|8)
+        k5⊗(u⊕u) = (9|10|10)
+        k5⊗u = (4|5|5)
+        (k5⊗u)⊕(k5⊗u) = (9|10|10)
+        k6⊗(u⊕u) = (11|12|12)
+        k6⊗u = (5|6|6)
+        (k6⊗u)⊕(k6⊗u) = (11|12|12)
+        g⊗(u⊕u) = (6|2X|16)
+        g⊗u = (6|X|8)
+        (g⊗u)⊕(g⊗u) = (6|2X|16)
+        (u⊕u)⊕u = (2|3|3)
+        u⊗((u⊕u)⊕u) = (2|3|3)
+        k2⊗((u⊕u)⊕u) = (5|6|6)
+        (k2⊗(u⊕u))⊕(k2⊗u) = (5|6|6)
+        k3⊗((u⊕u)⊕u) = (8|9|9)
+        (k3⊗(u⊕u))⊕(k3⊗u) = (8|9|9)
+        k4⊗((u⊕u)⊕u) = (11|12|12)
+        (k4⊗(u⊕u))⊕(k4⊗u) = (11|12|12)
+        k5⊗((u⊕u)⊕u) = (14|15|15)
+        (k5⊗(u⊕u))⊕(k5⊗u) = (14|15|15)
+        k6⊗((u⊕u)⊕u) = (17|18|18)
+        (k6⊗(u⊕u))⊕(k6⊗u) = (17|18|18)
+        g⊗((u⊕u)⊕u) = (6|3X|24)
+        (g⊗(u⊕u))⊕(g⊗u) = (6|3X|24)
+        ((u⊕u)⊕u)⊕u = (3|4|4)
+        u⊗(((u⊕u)⊕u)⊕u) = (3|4|4)
+        k2⊗(((u⊕u)⊕u)⊕u) = (7|8|8)
+        (k2⊗((u⊕u)⊕u))⊕(k2⊗u) = (7|8|8)
+        k3⊗(((u⊕u)⊕u)⊕u) = (11|12|12)
+        (k3⊗((u⊕u)⊕u))⊕(k3⊗u) = (11|12|12)
+        k4⊗(((u⊕u)⊕u)⊕u) = (15|16|16)
+        (k4⊗((u⊕u)⊕u))⊕(k4⊗u) = (15|16|16)
+        k5⊗(((u⊕u)⊕u)⊕u) = (19|20|20)
+        (k5⊗((u⊕u)⊕u))⊕(k5⊗u) = (19|20|20)
+        k6⊗(((u⊕u)⊕u)⊕u) = (23|24|24)
+        (k6⊗((u⊕u)⊕u))⊕(k6⊗u) = (23|24|24)
+        g⊗(((u⊕u)⊕u)⊕u) = (6|4X|32)
+        (g⊗((u⊕u)⊕u))⊕(g⊗u) = (6|4X|32)
+        (((u⊕u)⊕u)⊕u)⊕u = (4|5|5)
+        u⊗((((u⊕u)⊕u)⊕u)⊕u) = (4|5|5)
+        k2⊗((((u⊕u)⊕u)⊕u)⊕u) = (9|10|10)
+        (k2⊗(((u⊕u)⊕u)⊕u))⊕(k2⊗u) = (9|10|10)
+        k3⊗((((u⊕u)⊕u)⊕u)⊕u) = (14|15|15)
+        (k3⊗(((u⊕u)⊕u)⊕u))⊕(k3⊗u) = (14|15|15)
+        k4⊗((((u⊕u)⊕u)⊕u)⊕u) = (19|20|20)
+        (k4⊗(((u⊕u)⊕u)⊕u))⊕(k4⊗u) = (19|20|20)
+        k5⊗((((u⊕u)⊕u)⊕u)⊕u) = (24|25|25)
+        (k5⊗(((u⊕u)⊕u)⊕u))⊕(k5⊗u) = (24|25|25)
+        k6⊗((((u⊕u)⊕u)⊕u)⊕u) = (29|30|30)
+        ... (17 weitere Einträge)
+
+==============================================================================
+gerade: b_j = 2j;  b_1..b_12 = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24];  N_max = 60
+==============================================================================
+1. Spaltung: ja: c=X, V_2=4, V_3=6.  Z überall definiert: ja (b monoton)
+2. Gestalt-⊕: 28561 darstellbare Gestalten (Koeff.<= 12, Grad<= 3), Summe nicht darstellbar (n<= 1000) bei 0/815730721 Paaren = 0.0000  [Gegenprobe K=3 vollständig: 0/65536 ok]
+3. Gestaltprodukt W(d)W(e) = sum alpha_k W(k), geprüft auf n = d+e .. 40:
+     W1·W1 = W2 + 2·W1  (gilt ab n=2)
+     W1·W2 = W3 + 4·W2  (gilt ab n=3)
+     W1·W3 = W4 + 6·W3  (gilt ab n=4)
+     W1·W4 = W5 + 8·W4  (gilt ab n=5)
+     W2·W2 = W4 + 8·W3 + 8·W2  (gilt ab n=4)
+     W2·W3 = W5 + 12·W4 + 24·W3  (gilt ab n=5)
+     W2·W4 = W6 + 16·W5 + 48·W4  (gilt ab n=6)
+     W3·W3 = W6 + 18·W5 + 72·W4 + 48·W3  (gilt ab n=6)
+     W3·W4 = W7 + 24·W6 + 144·W5 + 192·W4  (gilt ab n=7)
+     W4·W4 = W8 + 32·W7 + 288·W6 + 768·W5 + 384·W4  (gilt ab n=8)
+   => abgeschlossen (eindeutig, alpha in N)
+4. Zeugensuche, alle Horizonte <= N_max = 60
+   Blätter: u=(1|1|1), g=(2|X|4), g'=(2|X|4)  (g' = g)
+   Fall (B): ⊕ gestaltgetragen, ⊗ wertgetragen
+    (i)   S31, 3 Instanzen: unerfüllbar für alle Horizonte <= 60 (3 Instanzen, 69 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (2 Instanzen):
+          u⊗(g⊕g) = (u⊗g)⊕(u⊗g)
+          (u⊕u)⊗g = (u⊗g)⊕(u⊗g)
+    (ii)  Paar: 3 links + u⊗g=g⊗u: unerfüllbar für alle Horizonte <= 60 (4 Instanzen, 80 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (3 Instanzen):
+          u⊗(g⊕g) = (u⊗g)⊕(u⊗g)
+          g⊗(u⊕u) = (g⊗u)⊕(g⊗u)
+          u⊗g = g⊗u
+    (iii) alle links/rechts über E={u,g,u⊕u,g'}: unerfüllbar für alle Horizonte <= 60 (54 Instanzen, 69 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (2 Instanzen):
+          u⊗(g⊕g) = (u⊗g)⊕(u⊗g)
+          (u⊕u)⊗g = (u⊗g)⊕(u⊗g)
+   Fall (A): ⊕ wertgetragen, ⊗ gestaltgetragen
+    (a) Kette k<=3 (3 Konstanten), m<=2, + g: ERFÜLLBAR (8 Instanzen, 82 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (2|2|2)
+        u⊗(u⊕u) = (2|2|2)
+        u⊗u = (1|1|1)
+        k2⊗(u⊕u) = (3|4|4)
+        k2⊗u = (2|2|2)
+        (k2⊗u)⊕(k2⊗u) = (3|4|4)
+        k3⊗(u⊕u) = (4|6|6)
+        k3⊗u = (2|3|3)
+        (k3⊗u)⊕(k3⊗u) = (4|6|6)
+        g⊗(u⊕u) = (3|2X|12)
+        g⊗u = (3|X|6)
+        (g⊗u)⊕(g⊗u) = (3|2X|12)
+        (u⊕u)⊕u = (2|3|3)
+        u⊗((u⊕u)⊕u) = (2|3|3)
+        k2⊗((u⊕u)⊕u) = (4|6|6)
+        (k2⊗(u⊕u))⊕(k2⊗u) = (4|6|6)
+        k3⊗((u⊕u)⊕u) = (5|9|9)
+        (k3⊗(u⊕u))⊕(k3⊗u) = (5|9|9)
+        g⊗((u⊕u)⊕u) = (3|3X|18)
+        (g⊗(u⊕u))⊕(g⊗u) = (3|3X|18)
+    (b) Kette k<=6 (6 Konstanten), m<=5, + g: ERFÜLLBAR (35 Instanzen, 1248 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (2|2|2)
+        u⊗(u⊕u) = (2|2|2)
+        u⊗u = (1|1|1)
+        k2⊗(u⊕u) = (3|4|4)
+        k2⊗u = (2|2|2)
+        (k2⊗u)⊕(k2⊗u) = (3|4|4)
+        k3⊗(u⊕u) = (4|6|6)
+        k3⊗u = (2|3|3)
+        (k3⊗u)⊕(k3⊗u) = (4|6|6)
+        k4⊗(u⊕u) = (5|8|8)
+        k4⊗u = (3|4|4)
+        (k4⊗u)⊕(k4⊗u) = (5|8|8)
+        k5⊗(u⊕u) = (6|10|10)
+        k5⊗u = (3|5|5)
+        (k5⊗u)⊕(k5⊗u) = (6|10|10)
+        k6⊗(u⊕u) = (7|12|12)
+        k6⊗u = (4|6|6)
+        (k6⊗u)⊕(k6⊗u) = (7|12|12)
+        g⊗(u⊕u) = (5|2X|20)
+        g⊗u = (5|X|10)
+        (g⊗u)⊕(g⊗u) = (5|2X|20)
+        (u⊕u)⊕u = (2|3|3)
+        u⊗((u⊕u)⊕u) = (2|3|3)
+        k2⊗((u⊕u)⊕u) = (4|6|6)
+        (k2⊗(u⊕u))⊕(k2⊗u) = (4|6|6)
+        k3⊗((u⊕u)⊕u) = (5|9|9)
+        (k3⊗(u⊕u))⊕(k3⊗u) = (5|9|9)
+        k4⊗((u⊕u)⊕u) = (7|12|12)
+        (k4⊗(u⊕u))⊕(k4⊗u) = (7|12|12)
+        k5⊗((u⊕u)⊕u) = (8|15|15)
+        (k5⊗(u⊕u))⊕(k5⊗u) = (8|15|15)
+        k6⊗((u⊕u)⊕u) = (10|18|18)
+        (k6⊗(u⊕u))⊕(k6⊗u) = (10|18|18)
+        g⊗((u⊕u)⊕u) = (5|3X|30)
+        (g⊗(u⊕u))⊕(g⊗u) = (5|3X|30)
+        ((u⊕u)⊕u)⊕u = (3|4|4)
+        u⊗(((u⊕u)⊕u)⊕u) = (3|4|4)
+        k2⊗(((u⊕u)⊕u)⊕u) = (5|8|8)
+        (k2⊗((u⊕u)⊕u))⊕(k2⊗u) = (5|8|8)
+        k3⊗(((u⊕u)⊕u)⊕u) = (7|12|12)
+        (k3⊗((u⊕u)⊕u))⊕(k3⊗u) = (7|12|12)
+        k4⊗(((u⊕u)⊕u)⊕u) = (9|16|16)
+        (k4⊗((u⊕u)⊕u))⊕(k4⊗u) = (9|16|16)
+        k5⊗(((u⊕u)⊕u)⊕u) = (11|20|20)
+        (k5⊗((u⊕u)⊕u))⊕(k5⊗u) = (11|20|20)
+        k6⊗(((u⊕u)⊕u)⊕u) = (13|24|24)
+        (k6⊗((u⊕u)⊕u))⊕(k6⊗u) = (13|24|24)
+        g⊗(((u⊕u)⊕u)⊕u) = (5|4X|40)
+        (g⊗((u⊕u)⊕u))⊕(g⊗u) = (5|4X|40)
+        (((u⊕u)⊕u)⊕u)⊕u = (3|5|5)
+        u⊗((((u⊕u)⊕u)⊕u)⊕u) = (3|5|5)
+        k2⊗((((u⊕u)⊕u)⊕u)⊕u) = (6|10|10)
+        (k2⊗(((u⊕u)⊕u)⊕u))⊕(k2⊗u) = (6|10|10)
+        k3⊗((((u⊕u)⊕u)⊕u)⊕u) = (8|15|15)
+        (k3⊗(((u⊕u)⊕u)⊕u))⊕(k3⊗u) = (8|15|15)
+        k4⊗((((u⊕u)⊕u)⊕u)⊕u) = (11|20|20)
+        (k4⊗(((u⊕u)⊕u)⊕u))⊕(k4⊗u) = (11|20|20)
+        k5⊗((((u⊕u)⊕u)⊕u)⊕u) = (13|25|25)
+        (k5⊗(((u⊕u)⊕u)⊕u))⊕(k5⊗u) = (13|25|25)
+        k6⊗((((u⊕u)⊕u)⊕u)⊕u) = (16|30|30)
+        ... (17 weitere Einträge)
+
+==============================================================================
+exponentiell: b_j = 2^j;  b_1..b_12 = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096];  N_max = 60
+==============================================================================
+1. Spaltung: ja: c=X, V_2=4, V_3=8.  Z überall definiert: ja (b monoton)
+2. Gestalt-⊕: 28561 darstellbare Gestalten (Koeff.<= 12, Grad<= 3), Summe nicht darstellbar (n<= 1000) bei 0/815730721 Paaren = 0.0000  [Gegenprobe K=3 vollständig: 0/65536 ok]
+3. Gestaltprodukt W(d)W(e) = sum alpha_k W(k), geprüft auf n = d+e .. 40:
+     W1·W1 = 2·W2  (gilt ab n=2)
+     W1·W2 = 4·W3  (gilt ab n=3)
+     W1·W3 = 8·W4  (gilt ab n=4)
+     W1·W4 = 16·W5  (gilt ab n=5)
+     W2·W2 = 16·W4  (gilt ab n=4)
+     W2·W3 = 64·W5  (gilt ab n=5)
+     W2·W4 = 256·W6  (gilt ab n=6)
+     W3·W3 = 512·W6  (gilt ab n=6)
+     W3·W4 = 4096·W7  (gilt ab n=7)
+     W4·W4 = 65536·W8  (gilt ab n=8)
+   => abgeschlossen (eindeutig, alpha in N)
+4. Zeugensuche, alle Horizonte <= N_max = 60
+   Blätter: u=(1|1|1), g=(2|X|4), g'=(2|X|4)  (g' = g)
+   Fall (B): ⊕ gestaltgetragen, ⊗ wertgetragen
+    (i)   S31, 3 Instanzen: unerfüllbar für alle Horizonte <= 60 (3 Instanzen, 67 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (2 Instanzen):
+          u⊗(g⊕g) = (u⊗g)⊕(u⊗g)
+          (u⊕u)⊗g = (u⊗g)⊕(u⊗g)
+    (ii)  Paar: 3 links + u⊗g=g⊗u: unerfüllbar für alle Horizonte <= 60 (4 Instanzen, 75 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (3 Instanzen):
+          u⊗(g⊕g) = (u⊗g)⊕(u⊗g)
+          g⊗(u⊕u) = (g⊗u)⊕(g⊗u)
+          u⊗g = g⊗u
+    (iii) alle links/rechts über E={u,g,u⊕u,g'}: unerfüllbar für alle Horizonte <= 60 (54 Instanzen, 67 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (2 Instanzen):
+          u⊗(g⊕g) = (u⊗g)⊕(u⊗g)
+          (u⊕u)⊗g = (u⊗g)⊕(u⊗g)
+   Fall (A): ⊕ wertgetragen, ⊗ gestaltgetragen
+    (a) Kette k<=3 (3 Konstanten), m<=2, + g: ERFÜLLBAR (8 Instanzen, 82 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (2|2|2)
+        u⊗(u⊕u) = (2|2|2)
+        u⊗u = (1|1|1)
+        k2⊗(u⊕u) = (3|4|4)
+        k2⊗u = (2|2|2)
+        (k2⊗u)⊕(k2⊗u) = (3|4|4)
+        k3⊗(u⊕u) = (3|6|6)
+        k3⊗u = (2|3|3)
+        (k3⊗u)⊕(k3⊗u) = (3|6|6)
+        g⊗(u⊕u) = (3|2X|16)
+        g⊗u = (3|X|8)
+        (g⊗u)⊕(g⊗u) = (3|2X|16)
+        (u⊕u)⊕u = (2|3|3)
+        u⊗((u⊕u)⊕u) = (2|3|3)
+        k2⊗((u⊕u)⊕u) = (3|6|6)
+        (k2⊗(u⊕u))⊕(k2⊗u) = (3|6|6)
+        k3⊗((u⊕u)⊕u) = (4|9|9)
+        (k3⊗(u⊕u))⊕(k3⊗u) = (4|9|9)
+        g⊗((u⊕u)⊕u) = (3|3X|24)
+        (g⊗(u⊕u))⊕(g⊗u) = (3|3X|24)
+    (b) Kette k<=6 (6 Konstanten), m<=5, + g: ERFÜLLBAR (35 Instanzen, 590 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (2|2|2)
+        u⊗(u⊕u) = (2|2|2)
+        u⊗u = (1|1|1)
+        k2⊗(u⊕u) = (3|4|4)
+        k2⊗u = (2|2|2)
+        (k2⊗u)⊕(k2⊗u) = (3|4|4)
+        k3⊗(u⊕u) = (3|6|6)
+        k3⊗u = (2|3|3)
+        (k3⊗u)⊕(k3⊗u) = (3|6|6)
+        k4⊗(u⊕u) = (4|8|8)
+        k4⊗u = (3|4|4)
+        (k4⊗u)⊕(k4⊗u) = (4|8|8)
+        k5⊗(u⊕u) = (4|10|10)
+        k5⊗u = (3|5|5)
+        (k5⊗u)⊕(k5⊗u) = (4|10|10)
+        k6⊗(u⊕u) = (4|12|12)
+        k6⊗u = (3|6|6)
+        (k6⊗u)⊕(k6⊗u) = (4|12|12)
+        g⊗(u⊕u) = (4|2X|32)
+        g⊗u = (4|X|16)
+        (g⊗u)⊕(g⊗u) = (4|2X|32)
+        (u⊕u)⊕u = (2|3|3)
+        u⊗((u⊕u)⊕u) = (2|3|3)
+        k2⊗((u⊕u)⊕u) = (3|6|6)
+        (k2⊗(u⊕u))⊕(k2⊗u) = (3|6|6)
+        k3⊗((u⊕u)⊕u) = (4|9|9)
+        (k3⊗(u⊕u))⊕(k3⊗u) = (4|9|9)
+        k4⊗((u⊕u)⊕u) = (4|12|12)
+        (k4⊗(u⊕u))⊕(k4⊗u) = (4|12|12)
+        k5⊗((u⊕u)⊕u) = (4|15|15)
+        (k5⊗(u⊕u))⊕(k5⊗u) = (4|15|15)
+        k6⊗((u⊕u)⊕u) = (5|18|18)
+        (k6⊗(u⊕u))⊕(k6⊗u) = (5|18|18)
+        g⊗((u⊕u)⊕u) = (4|3X|48)
+        (g⊗(u⊕u))⊕(g⊗u) = (4|3X|48)
+        ((u⊕u)⊕u)⊕u = (3|4|4)
+        u⊗(((u⊕u)⊕u)⊕u) = (3|4|4)
+        k2⊗(((u⊕u)⊕u)⊕u) = (4|8|8)
+        (k2⊗((u⊕u)⊕u))⊕(k2⊗u) = (4|8|8)
+        k3⊗(((u⊕u)⊕u)⊕u) = (4|12|12)
+        (k3⊗((u⊕u)⊕u))⊕(k3⊗u) = (4|12|12)
+        k4⊗(((u⊕u)⊕u)⊕u) = (5|16|16)
+        (k4⊗((u⊕u)⊕u))⊕(k4⊗u) = (5|16|16)
+        k5⊗(((u⊕u)⊕u)⊕u) = (5|20|20)
+        (k5⊗((u⊕u)⊕u))⊕(k5⊗u) = (5|20|20)
+        k6⊗(((u⊕u)⊕u)⊕u) = (5|24|24)
+        (k6⊗((u⊕u)⊕u))⊕(k6⊗u) = (5|24|24)
+        g⊗(((u⊕u)⊕u)⊕u) = (4|4X|64)
+        (g⊗((u⊕u)⊕u))⊕(g⊗u) = (4|4X|64)
+        (((u⊕u)⊕u)⊕u)⊕u = (3|5|5)
+        u⊗((((u⊕u)⊕u)⊕u)⊕u) = (3|5|5)
+        k2⊗((((u⊕u)⊕u)⊕u)⊕u) = (4|10|10)
+        (k2⊗(((u⊕u)⊕u)⊕u))⊕(k2⊗u) = (4|10|10)
+        k3⊗((((u⊕u)⊕u)⊕u)⊕u) = (4|15|15)
+        (k3⊗(((u⊕u)⊕u)⊕u))⊕(k3⊗u) = (4|15|15)
+        k4⊗((((u⊕u)⊕u)⊕u)⊕u) = (5|20|20)
+        (k4⊗(((u⊕u)⊕u)⊕u))⊕(k4⊗u) = (5|20|20)
+        k5⊗((((u⊕u)⊕u)⊕u)⊕u) = (5|25|25)
+        (k5⊗(((u⊕u)⊕u)⊕u))⊕(k5⊗u) = (5|25|25)
+        k6⊗((((u⊕u)⊕u)⊕u)⊕u) = (5|30|30)
+        ... (17 weitere Einträge)
+
+==============================================================================
+quadratisch: b_j = (j+1)^2;  b_1..b_12 = [4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169];  N_max = 60
+==============================================================================
+1. Spaltung: ja: c=X, V_2=9, V_3=16.  Z überall definiert: ja (b monoton)
+2. Gestalt-⊕: 28561 darstellbare Gestalten (Koeff.<= 12, Grad<= 3), Summe nicht darstellbar (n<= 1000) bei 0/815730721 Paaren = 0.0000  [Gegenprobe K=3 vollständig: 0/65536 ok]
+3. Gestaltprodukt W(d)W(e) = sum alpha_k W(k), geprüft auf n = d+e .. 40:
+     W1·W1 = NICHT abgeschlossen (lineares System unlösbar, Rang 3)
+     W1·W2 = NICHT abgeschlossen (lineares System unlösbar, Rang 4)
+     W1·W3 = NICHT abgeschlossen (lineares System unlösbar, Rang 5)
+     W1·W4 = NICHT abgeschlossen (lineares System unlösbar, Rang 6)
+     W2·W2 = NICHT abgeschlossen (lineares System unlösbar, Rang 5)
+     W2·W3 = NICHT abgeschlossen (lineares System unlösbar, Rang 6)
+     W2·W4 = NICHT abgeschlossen (lineares System unlösbar, Rang 7)
+     W3·W3 = NICHT abgeschlossen (lineares System unlösbar, Rang 7)
+     W3·W4 = NICHT abgeschlossen (lineares System unlösbar, Rang 8)
+     W4·W4 = NICHT abgeschlossen (lineares System unlösbar, Rang 9)
+   => nicht abgeschl. (1,1)
+4. Zeugensuche, alle Horizonte <= N_max = 60
+   Blätter: u=(1|1|1), g=(2|X|9), g'=(2|3X|27)
+   Fall (B): ⊕ gestaltgetragen, ⊗ wertgetragen
+    (i)   S31, 3 Instanzen: ERFÜLLBAR (3 Instanzen, 10 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (1|2|2)
+        (u⊕u)⊕u = (1|3|3)
+        (u⊕u)⊗g = (2|2X|18)
+        u⊗g = (2|X|9)
+        (u⊗g)⊕(u⊗g) = (2|2X|18)
+        ((u⊕u)⊕u)⊗g = (2|3X|27)
+        ((u⊕u)⊗g)⊕(u⊗g) = (2|3X|27)
+        u⊗(g⊕g) = (2|2X|18)
+    (ii)  Paar: 3 links + u⊗g=g⊗u: ERFÜLLBAR (4 Instanzen, 12 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (1|2|2)
+        (u⊕u)⊕u = (1|3|3)
+        u⊗g = (2|X|9)
+        (u⊗g)⊕(u⊗g) = (2|2X|18)
+        u⊗(g⊕g) = (2|2X|18)
+        g⊗(u⊕u) = (2|2X|18)
+        g⊗u = (2|X|9)
+        g⊗((u⊕u)⊕u) = (2|3X|27)
+        (g⊗(u⊕u))⊕(g⊗u) = (2|3X|27)
+    (iii) alle links/rechts über E={u,g,u⊕u,g'}: unerfüllbar für alle Horizonte <= 60 (128 Instanzen, 207 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (2 Instanzen):
+          u⊗(g'⊕g') = (u⊗g')⊕(u⊗g')
+          (u⊕u)⊗g' = (u⊗g')⊕(u⊗g')
+   Fall (A): ⊕ wertgetragen, ⊗ gestaltgetragen
+    entfällt: kein eindeutiges Gestaltprodukt mit alpha in N
+
+==============================================================================
+langsam: b_j = isqrt(j)+2;  b_1..b_12 = [3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5];  N_max = 200
+==============================================================================
+1. Spaltung: ja: c=X, V_3=3, V_4=4.  Z überall definiert: ja (b monoton)
+2. Gestalt-⊕: 28561 darstellbare Gestalten (Koeff.<= 12, Grad<= 3), Summe nicht darstellbar (n<= 1000) bei 0/815730721 Paaren = 0.0000  [Gegenprobe K=3 vollständig: 0/65536 ok]
+3. Gestaltprodukt W(d)W(e) = sum alpha_k W(k), geprüft auf n = d+e .. 40:
+     W1·W1 = NICHT abgeschlossen (lineares System unlösbar, Rang 3)
+     W1·W2 = NICHT abgeschlossen (lineares System unlösbar, Rang 4)
+     W1·W3 = NICHT abgeschlossen (lineares System unlösbar, Rang 5)
+     W1·W4 = NICHT abgeschlossen (lineares System unlösbar, Rang 6)
+     W2·W2 = NICHT abgeschlossen (lineares System unlösbar, Rang 5)
+     W2·W3 = NICHT abgeschlossen (lineares System unlösbar, Rang 6)
+     W2·W4 = NICHT abgeschlossen (lineares System unlösbar, Rang 7)
+     W3·W3 = NICHT abgeschlossen (lineares System unlösbar, Rang 7)
+     W3·W4 = NICHT abgeschlossen (lineares System unlösbar, Rang 8)
+     W4·W4 = NICHT abgeschlossen (lineares System unlösbar, Rang 9)
+   => nicht abgeschl. (1,1)
+4. Zeugensuche, alle Horizonte <= N_max = 200
+   Blätter: u=(1|1|1), g=(2|X|3), g'=(2|2X|6)
+   Fall (B): ⊕ gestaltgetragen, ⊗ wertgetragen
+    (i)   S31, 3 Instanzen: ERFÜLLBAR (3 Instanzen, 39 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (1|2|2)
+        (u⊕u)⊕u = (4|3|3)
+        (u⊕u)⊗g = (25|6|6)
+        u⊗g = (4|3|3)
+        (u⊗g)⊕(u⊗g) = (25|6|6)
+        ((u⊕u)⊕u)⊗g = (64|9|9)
+        ((u⊕u)⊗g)⊕(u⊗g) = (64|9|9)
+        g⊕g = (2|2X|6)
+        u⊗(g⊕g) = (25|6|6)
+    (ii)  Paar: 3 links + u⊗g=g⊗u: ERFÜLLBAR (4 Instanzen, 44 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (1|2|2)
+        (u⊕u)⊕u = (4|3|3)
+        u⊗g = (4|3|3)
+        (u⊗g)⊕(u⊗g) = (25|6|6)
+        g⊕g = (2|2X|6)
+        u⊗(g⊕g) = (25|6|6)
+        g⊗(u⊕u) = (25|6|6)
+        g⊗u = (4|3|3)
+        g⊗((u⊕u)⊕u) = (64|9|9)
+        (g⊗(u⊕u))⊕(g⊗u) = (64|9|9)
+    (iii) alle links/rechts über E={u,g,u⊕u,g'}: unerfüllbar für alle Horizonte <= 200 (128 Instanzen, 323 Suchknoten, 0.1 s)
+        minimaler unerfüllbarer Kern (2 Instanzen):
+          u⊗(g'⊕g') = (u⊗g')⊕(u⊗g')
+          (u⊕u)⊗g' = (u⊗g')⊕(u⊗g')
+   Fall (A): ⊕ wertgetragen, ⊗ gestaltgetragen
+    entfällt: kein eindeutiges Gestaltprodukt mit alpha in N
+
+==============================================================================
+Fibonacci: b_j = F_{j+2};  b_1..b_12 = [2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377];  N_max = 60
+==============================================================================
+1. Spaltung: ja: c=X, V_2=3, V_3=5.  Z überall definiert: ja (b monoton)
+2. Gestalt-⊕: 28561 darstellbare Gestalten (Koeff.<= 12, Grad<= 3), Summe nicht darstellbar (n<= 1000) bei 0/815730721 Paaren = 0.0000  [Gegenprobe K=3 vollständig: 0/65536 ok]
+3. Gestaltprodukt W(d)W(e) = sum alpha_k W(k), geprüft auf n = d+e .. 40:
+     W1·W1 = NICHT abgeschlossen (lineares System unlösbar, Rang 3)
+     W1·W2 = NICHT abgeschlossen (lineares System unlösbar, Rang 4)
+     W1·W3 = NICHT abgeschlossen (lineares System unlösbar, Rang 5)
+     W1·W4 = NICHT abgeschlossen (lineares System unlösbar, Rang 6)
+     W2·W2 = NICHT abgeschlossen (lineares System unlösbar, Rang 5)
+     W2·W3 = NICHT abgeschlossen (lineares System unlösbar, Rang 6)
+     W2·W4 = NICHT abgeschlossen (lineares System unlösbar, Rang 7)
+     W3·W3 = NICHT abgeschlossen (lineares System unlösbar, Rang 7)
+     W3·W4 = NICHT abgeschlossen (lineares System unlösbar, Rang 8)
+     W4·W4 = NICHT abgeschlossen (lineares System unlösbar, Rang 9)
+   => nicht abgeschl. (1,1)
+4. Zeugensuche, alle Horizonte <= N_max = 60
+   Blätter: u=(1|1|1), g=(2|X|3), g'=(2|X|3)  (g' = g)
+   Fall (B): ⊕ gestaltgetragen, ⊗ wertgetragen
+    (i)   S31, 3 Instanzen: unerfüllbar für alle Horizonte <= 60 (3 Instanzen, 67 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (2 Instanzen):
+          u⊗(g⊕g) = (u⊗g)⊕(u⊗g)
+          (u⊕u)⊗g = (u⊗g)⊕(u⊗g)
+    (ii)  Paar: 3 links + u⊗g=g⊗u: unerfüllbar für alle Horizonte <= 60 (4 Instanzen, 76 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (3 Instanzen):
+          u⊗(g⊕g) = (u⊗g)⊕(u⊗g)
+          g⊗(u⊕u) = (g⊗u)⊕(g⊗u)
+          u⊗g = g⊗u
+    (iii) alle links/rechts über E={u,g,u⊕u,g'}: unerfüllbar für alle Horizonte <= 60 (54 Instanzen, 67 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (2 Instanzen):
+          u⊗(g⊕g) = (u⊗g)⊕(u⊗g)
+          (u⊕u)⊗g = (u⊗g)⊕(u⊗g)
+   Fall (A): ⊕ wertgetragen, ⊗ gestaltgetragen
+    entfällt: kein eindeutiges Gestaltprodukt mit alpha in N
+
+==============================================================================
+schl. konstant: b_j = 2,3,3,3,...;  b_1..b_12 = [2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3];  N_max = 60
+==============================================================================
+1. Spaltung: nein (W_n(d) hängt für n <= 31 nicht von n ab).  Z überall definiert: ja (b monoton)
+2. Gestalt-⊕: 81 darstellbare Gestalten (Koeff.<= 12, Grad<= 3), Summe nicht darstellbar (n<= 1000) bei 5265/6561 Paaren = 0.8025; z.B. 2 ⊕ 2 in keinem H_n  [Gegenprobe K=3 vollständig: 5265/6561 ok]
+3. Gestaltprodukt W(d)W(e) = sum alpha_k W(k), geprüft auf n = d+e .. 40:
+     W1·W1 = nicht eindeutig (Rang 2 < 3); eine Lösung in N: 3·W1
+     W1·W2 = nicht eindeutig (Rang 2 < 4); eine Lösung in N: 3·W2
+     W1·W3 = nicht eindeutig (Rang 2 < 5); eine Lösung in N: 3·W3
+     W1·W4 = nicht eindeutig (Rang 2 < 6); eine Lösung in N: 3·W4
+     W2·W2 = nicht eindeutig (Rang 2 < 5); eine Lösung in N: 3·W3
+     W2·W3 = nicht eindeutig (Rang 2 < 6); eine Lösung in N: 3·W4
+     W2·W4 = nicht eindeutig (Rang 2 < 7); eine Lösung in N: 3·W5
+     W3·W3 = nicht eindeutig (Rang 2 < 7); eine Lösung in N: 3·W5
+     W3·W4 = nicht eindeutig (Rang 2 < 8); eine Lösung in N: 3·W6
+     W4·W4 = nicht eindeutig (Rang 2 < 9); eine Lösung in N: 3·W7
+   => abgeschl., nicht eindeutig
+4. Zeugensuche, alle Horizonte <= N_max = 60
+   Blätter: u=(1|1|1), g=(2|X|3), g'=(2|X|3)  (g' = g)
+   Fall (B): ⊕ gestaltgetragen, ⊗ wertgetragen  [Gestalt-⊕ nicht total: Fall (B) als System leer, hier nur die Instanzen mit partiellen Operationen]
+    (i)   S31, 3 Instanzen: unerfüllbar für alle Horizonte <= 60 (3 Instanzen, 7 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (1 Instanzen):
+          ((u⊕u)⊕u)⊗g = ((u⊕u)⊗g)⊕(u⊗g)
+          dabei ohne Horizont <= 60: (2|2|2) ⊕ (1|1|1)
+    (ii)  Paar: 3 links + u⊗g=g⊗u: unerfüllbar für alle Horizonte <= 60 (4 Instanzen, 9 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (1 Instanzen):
+          g⊗((u⊕u)⊕u) = (g⊗(u⊕u))⊕(g⊗u)
+          dabei ohne Horizont <= 60: (2|2|2) ⊕ (1|1|1)
+    (iii) alle links/rechts über E={u,g,u⊕u,g'}: unerfüllbar für alle Horizonte <= 60 (54 Instanzen, 7 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (1 Instanzen):
+          (u⊕u)⊗(u⊕u) = (u⊗(u⊕u))⊕(u⊗(u⊕u))
+          dabei ohne Horizont <= 60: (2|2|2) ⊕ (2|2|2)
+   Fall (A): ⊕ wertgetragen, ⊗ gestaltgetragen
+    entfällt: kein eindeutiges Gestaltprodukt mit alpha in N
+
+==============================================================================
+konstant: b_j = 10;  b_1..b_12 = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10];  N_max = 60
+==============================================================================
+1. Spaltung: nein (W_n(d) hängt für n <= 31 nicht von n ab).  Z überall definiert: ja (b monoton)
+2. Gestalt-⊕: 10000 darstellbare Gestalten (Koeff.<= 12, Grad<= 3), Summe nicht darstellbar (n<= 1000) bei 90849375/100000000 Paaren = 0.9085; z.B. 5 ⊕ 5 in keinem H_n  [Gegenprobe K=3 vollständig: 0/65536 ok]
+3. Gestaltprodukt W(d)W(e) = sum alpha_k W(k), geprüft auf n = d+e .. 40:
+     W1·W1 = nicht eindeutig (Rang 1 < 3); eine Lösung in N: W2
+     W1·W2 = nicht eindeutig (Rang 1 < 4); eine Lösung in N: W3
+     W1·W3 = nicht eindeutig (Rang 1 < 5); eine Lösung in N: W4
+     W1·W4 = nicht eindeutig (Rang 1 < 6); eine Lösung in N: W5
+     W2·W2 = nicht eindeutig (Rang 1 < 5); eine Lösung in N: W4
+     W2·W3 = nicht eindeutig (Rang 1 < 6); eine Lösung in N: W5
+     W2·W4 = nicht eindeutig (Rang 1 < 7); eine Lösung in N: W6
+     W3·W3 = nicht eindeutig (Rang 1 < 7); eine Lösung in N: W6
+     W3·W4 = nicht eindeutig (Rang 1 < 8); eine Lösung in N: W7
+     W4·W4 = nicht eindeutig (Rang 1 < 9); eine Lösung in N: W8
+   => abgeschl., nicht eindeutig
+4. Zeugensuche, alle Horizonte <= N_max = 60
+   Blätter: u=(1|1|1), g=(2|X|10), g'=(2|9X|90)
+   Fall (B): ⊕ gestaltgetragen, ⊗ wertgetragen  [Gestalt-⊕ nicht total: Fall (B) als System leer, hier nur die Instanzen mit partiellen Operationen]
+    (i)   S31, 3 Instanzen: ERFÜLLBAR (3 Instanzen, 10 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (1|2|2)
+        (u⊕u)⊕u = (1|3|3)
+        (u⊕u)⊗g = (2|2X|20)
+        u⊗g = (2|X|10)
+        (u⊗g)⊕(u⊗g) = (2|2X|20)
+        ((u⊕u)⊕u)⊗g = (2|3X|30)
+        ((u⊕u)⊗g)⊕(u⊗g) = (2|3X|30)
+        u⊗(g⊕g) = (2|2X|20)
+    (ii)  Paar: 3 links + u⊗g=g⊗u: ERFÜLLBAR (4 Instanzen, 12 Suchknoten, 0.0 s); Zeuge nachgeprüft: ja
+        u⊕u = (1|2|2)
+        (u⊕u)⊕u = (1|3|3)
+        u⊗g = (2|X|10)
+        (u⊗g)⊕(u⊗g) = (2|2X|20)
+        u⊗(g⊕g) = (2|2X|20)
+        g⊗(u⊕u) = (2|2X|20)
+        g⊗u = (2|X|10)
+        g⊗((u⊕u)⊕u) = (2|3X|30)
+        (g⊗(u⊕u))⊕(g⊗u) = (2|3X|30)
+    (iii) alle links/rechts über E={u,g,u⊕u,g'}: unerfüllbar für alle Horizonte <= 60 (128 Instanzen, 67 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (1 Instanzen):
+          (u⊕u)⊗g' = (u⊗g')⊕(u⊗g')
+          dabei ohne Horizont <= 60: (2|9X|90) ⊕ (2|9X|90)
+   Fall (A): ⊕ wertgetragen, ⊗ gestaltgetragen
+    entfällt: kein eindeutiges Gestaltprodukt mit alpha in N
+
+==============================================================================
+periodisch: b_j = 2,3,2,3,...;  b_1..b_12 = [2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3];  N_max = 60
+==============================================================================
+1. Spaltung: ja: c=X, V_2=3, V_3=2.  Z überall definiert: nein: b_2=3 > b_3=2
+2. Gestalt-⊕: 56 darstellbare Gestalten (Koeff.<= 12, Grad<= 3), Summe nicht darstellbar (n<= 1000) bei 2569/3136 Paaren = 0.8192; z.B. 2 ⊕ 2 in keinem H_n  [Gegenprobe K=3 vollständig: 2569/3136 ok]
+3. Gestaltprodukt W(d)W(e) = sum alpha_k W(k), geprüft auf n = d+e .. 40:
+     W1·W1 = nicht eindeutig (Rang 2), aber KEINE Lösung in N
+     W1·W2 = nicht eindeutig (Rang 2 < 4); eine Lösung in N: W3
+     W1·W3 = nicht eindeutig (Rang 2), aber KEINE Lösung in N
+     W1·W4 = nicht eindeutig (Rang 2 < 6); eine Lösung in N: W5
+     W2·W2 = nicht eindeutig (Rang 2 < 5); eine Lösung in N: W4
+     W2·W3 = nicht eindeutig (Rang 2 < 6); eine Lösung in N: W5
+     W2·W4 = nicht eindeutig (Rang 2 < 7); eine Lösung in N: W6
+     W3·W3 = nicht eindeutig (Rang 2), aber KEINE Lösung in N
+     W3·W4 = nicht eindeutig (Rang 2 < 8); eine Lösung in N: W7
+     W4·W4 = nicht eindeutig (Rang 2 < 9); eine Lösung in N: W8
+   => nicht abgeschl. (in N) (1,1)
+4. Zeugensuche, alle Horizonte <= N_max = 60
+   Blätter: u=(1|1|1), g=(2|X|3), g'=(2|X|3)  (g' = g)
+   Fall (B): ⊕ gestaltgetragen, ⊗ wertgetragen  [Gestalt-⊕ nicht total: Fall (B) als System leer, hier nur die Instanzen mit partiellen Operationen]
+    (i)   S31, 3 Instanzen: unerfüllbar für alle Horizonte <= 60 (3 Instanzen, 6 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (1 Instanzen):
+          (u⊕u)⊗g = (u⊗g)⊕(u⊗g)
+          dabei ohne Horizont <= 60: (3|1+X|3) ⊕ (3|1+X|3)
+    (ii)  Paar: 3 links + u⊗g=g⊗u: unerfüllbar für alle Horizonte <= 60 (4 Instanzen, 9 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (1 Instanzen):
+          g⊗(u⊕u) = (g⊗u)⊕(g⊗u)
+          dabei ohne Horizont <= 60: (3|1+X|3) ⊕ (3|1+X|3)
+    (iii) alle links/rechts über E={u,g,u⊕u,g'}: unerfüllbar für alle Horizonte <= 60 (54 Instanzen, 6 Suchknoten, 0.0 s)
+        minimaler unerfüllbarer Kern (1 Instanzen):
+          (u⊕u)⊗g = (u⊗g)⊕(u⊗g)
+          dabei ohne Horizont <= 60: (3|1+X|3) ⊕ (3|1+X|3)
+   Fall (A): ⊕ wertgetragen, ⊗ gestaltgetragen
+    entfällt: kein eindeutiges Gestaltprodukt mit alpha in N
+
+==============================================================================
+5. Übersicht
+==============================================================================
+(B) = Mengen (i)/(ii)/(iii), (A) = Ketten (a)/(b); E erfüllbar, U unerfüllbar (Horizonte <= N_max),
+? Budget, - entfällt; Zahl nach U = Größe des minimalen unerfüllbaren Kerns;
+* = im Kern kommt eine Operation vor, deren Ergebnis keinen Horizont <= N_max hat.
+Gestalt-⊕ total: in Klammern Anteil der Paare ohne darstellbare Summe.
+Familie        | b_j         | Spaltung | Gestalt-⊕ total | Gestaltprodukt                        | (B) i/ii/iii | (A) a/b | N_max
+---------------+-------------+----------+-----------------+---------------------------------------+--------------+---------+------
+Fakultät       | j+1         | ja       | ja              | abgeschlossen (eindeutig, alpha in N) | U2/U3/U2     | E/E     | 60   
+verschoben     | j+2         | ja       | ja              | abgeschlossen (eindeutig, alpha in N) | E/E/U2       | E/E     | 60   
+gerade         | 2j          | ja       | ja              | abgeschlossen (eindeutig, alpha in N) | U2/U3/U2     | E/E     | 60   
+exponentiell   | 2^j         | ja       | ja              | abgeschlossen (eindeutig, alpha in N) | U2/U3/U2     | E/E     | 60   
+quadratisch    | (j+1)^2     | ja       | ja              | nicht abgeschl. (1,1)                 | E/E/U2       | -/-     | 60   
+langsam        | isqrt(j)+2  | ja       | ja              | nicht abgeschl. (1,1)                 | E/E/U2       | -/-     | 200  
+Fibonacci      | F_{j+2}     | ja       | ja              | nicht abgeschl. (1,1)                 | U2/U3/U2     | -/-     | 60   
+schl. konstant | 2,3,3,3,... | nein     | nein (0.80)     | abgeschl., nicht eindeutig            | U1*/U1*/U1*  | -/-     | 60   
+konstant       | 10          | nein     | nein (0.91)     | abgeschl., nicht eindeutig            | E/E/U1*      | -/-     | 60   
+periodisch     | 2,3,2,3,... | ja       | nein (0.82)     | nicht abgeschl. (in N) (1,1)          | U1*/U1*/U1*  | -/-     | 60   
+
+Laufzeit gesamt: 3.5 s

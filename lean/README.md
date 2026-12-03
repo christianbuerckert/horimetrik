@@ -29,7 +29,7 @@ Die IDs verweisen auf das Ergebnisregister [`REGISTER.md`](../REGISTER.md).
 | S28 | Bruchkoordinate $F=V_n/(n+1)!=\sum a_i/(i+1)!$ (Cantor) | `Hori.frac_eq_digit_sum` | `Koordinaten` |
 | S44 | $H_n\cong$ Inversionsfolgen $\cong S_{n+1}$ (Lehmer-Code); $\#\{\sigma=r\}=r\cdot r!$; $\sigma$ als Permutationsstatistik auf $S_{n+1}$ | `toInvSeq_bijective`, `lehmer_bijective`, `card_sigma_eq`, `permStat`, `permStat_eq`, `card_permStat_eq` | `Inversionsfolgen` |
 | S45 | **Ein-Punkt-Prinzip:** ist $k\cdot A$ in $H_T$ darstellbar und $A(T+1)=k\ge1$, so ist $A=k$ | `const_of_one_point` | `Basic` |
-| S46 | Endliche Zeugen: S30 scheitert an einer Distributivitäts-Instanz, S31 an dreien | `side_fidelity_struct_frac_one_instance`, `side_fidelity_B_three_instances` | `Trilogie`, `Seitentreue` |
+| S46 | Endliche Zeugen: S30 scheitert an einer Distributivitäts-Instanz, S31 an zweien | `side_fidelity_struct_frac_one_instance`, `side_fidelity_B_two_instances` | `Trilogie`, `Seitentreue` |
 | S47 | **Genau zwei Rechenwelten** in einem Satz; alle Trageeigenschaften einzeln erfüllbar (die Unmöglichkeitssätze sind nicht leer) | `exactly_two_worlds`, `nonvacuous` | `Koordinaten` |
 
 Alle Sätze hängen nur an den drei Standardaxiomen von Lean/Mathlib
@@ -94,7 +94,8 @@ lesen. Die Übersetzung trifft diese Entscheidungen:
   Tiefengesetz (S33).
 - **Endliche Zeugen (S46).** Die Mischfälle mit strukturgetragenem ⊕
   scheitern an festen Gleichungen: S30 an der einen Instanz
-  $u\otimes(u\oplus u)$, S31 an drei. Fall (B) braucht statt voller
+  $u\otimes(u\oplus u)$, S31 an zwei:
+  $u\otimes(g\oplus g)=(u\otimes g)\oplus(u\otimes g)=(u\oplus u)\otimes g$. Fall (B) braucht statt voller
   Kommutativität nur $u\otimes g=g\otimes u$. Für die Fälle mit
   wertgetragenem ⊕ (S18 A, S29) wird vermutet, dass es solche endlichen
   Zeugen nicht gibt (V14 in [`conjectures.md`](../conjectures.md)).
@@ -138,4 +139,4 @@ choices are listed above. The formalization led to new mathematics: a
 decides a polynomial identity at a single point — which replaces every
 "drive the horizon to infinity" argument in the side-fidelity proofs, and
 **finite witnesses** (S46): the structure-⊕ mixed cases already fail on
-one resp. three instances of distributivity.
+one resp. two instances of distributivity.

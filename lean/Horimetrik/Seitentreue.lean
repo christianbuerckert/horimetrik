@@ -147,6 +147,28 @@ private lemma B_finale {add mul : Hori → Hori → Hori} (hadd : StructCarriedA
     rw [l1, Hori.val, hadd, h3, ← Finsupp.single_add]; simp
   omega
 
+/-- **Two instances suffice for case (B)** (register S46): one left and one right instance,
+`u ⊗ (g ⊕ g) = (u ⊗ g) ⊕ (u ⊗ g) = (u ⊕ u) ⊗ g`. The left side has value `2(N+1) ≥ 8`
+(`g ⊕ g` has shape `2X`, horizon `N ≥ 3`), the right side value `2 · 3`. No one-point
+principle needed. -/
+theorem side_fidelity_B_two_instances (add mul : Hori → Hori → Hori)
+    (hadd : StructCarriedAdd add) (hmul : ValueCarriedMul mul) :
+    ¬ (mul Hori.u (add Hori.g Hori.g) = add (mul Hori.u Hori.g) (mul Hori.u Hori.g) ∧
+       mul (add Hori.u Hori.u) Hori.g = add (mul Hori.u Hori.g) (mul Hori.u Hori.g)) := by
+  rintro ⟨l, r⟩
+  have hc : (add Hori.g Hori.g).c = Finsupp.single 1 2 := by
+    rw [hadd, Hori.g_c, ← Finsupp.single_add]
+  have hn : 3 ≤ (add Hori.g Hori.g).n := by
+    have := (add Hori.g Hori.g).valid
+    rwa [hc, sigma_single two_ne_zero] at this
+  have e1 : (mul Hori.u (add Hori.g Hori.g)).val = 2 * ((add Hori.g Hori.g).n + 1) := by
+    rw [hmul, Hori.u_val, one_mul, Hori.val, hc]; simp
+  have hu : (add Hori.u Hori.u).val = 2 := by
+    rw [Hori.val, hadd]; simp [ev_add]
+  have e2 : (mul Hori.u (add Hori.g Hori.g)).val = 6 := by
+    rw [l, ← r, hmul, hu, Hori.g_val]
+  omega
+
 /-- **Finite witnesses for case (B)** (register S46): three instances of distributivity —
 two right, one left — already contradict structure-carried `⊕` with value-carried `⊗`. -/
 theorem side_fidelity_B_three_instances (add mul : Hori → Hori → Hori)
@@ -190,6 +212,6 @@ associativity, or neutral elements. -/
 theorem side_fidelity_B_noncomm (add mul : Hori → Hori → Hori)
     (hadd : StructCarriedAdd add) (hmul : ValueCarriedMul mul) :
     ¬ (LeftDistrib add mul ∧ RightDistrib add mul) := fun ⟨hld, hrd⟩ =>
-  side_fidelity_B_three_instances add mul hadd hmul ⟨hrd _ _ _, hrd _ _ _, hld _ _ _⟩
+  side_fidelity_B_two_instances add mul hadd hmul ⟨hld _ _ _, hrd _ _ _⟩
 
 end Horimetrik
