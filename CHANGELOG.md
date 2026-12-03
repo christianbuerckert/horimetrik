@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.34, 3. Dezember 2026, Goodstein-Längen und Ackermann-Wachstum in Lean
+
+- **Längenrekursion in Lean** (`GoodsteinLaenge.lean`): explizite
+  Schrittformel; die Folge ab der Einheitsgestalt vom Grad d im
+  Horizont n erreicht die 0 im Horizont F_d(n), für jede monotone
+  Basisfolge; Verkettungsformel für beliebige Gestalten; F_1 und F_2
+  im Fakultätssystem
+- **S53 Ackermann-Wachstum** (Lean): A(d,k)+d ≤ F_d(k+d) < A(3d+1,k+d)
+  im Fakultätssystem; jedes F_d ist primitiv-rekursiv; die Länge
+  entlang der Diagonale übersteigt schließlich jede
+  primitiv-rekursive Funktion
+- Daraus mit dem Satz von Parsons: IΣ₁ beweist nicht, dass alle diese
+  Folgen enden (Standardargument, nicht formalisiert)
+- Part II (`paper/part2.pdf`) um Theorem E ergänzt; Lean prüft jetzt
+  81 Sätze
+
 ## 0.33, 3. Dezember 2026, Teil 2 zum Paper und zwei Korrekturen
 
 - **Neu `paper/part2.pdf`** (englisch, Teil 2 zum Preprint): Lean-Stand, allgemeine

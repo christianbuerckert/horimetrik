@@ -16,7 +16,7 @@ der vorhandenen Mathematik ankommt.
 | Gebiet | Was die Horimetrik dort ist | Status |
 |---|---|---|
 | Ordinalzahlen | Horizonte sind Normkugeln in $\omega^\omega$; der Wert ist der Rang in der Kugel, die Gestalt die Ordinalzahl | Kern in Lean, Rest auf Papier |
-| Goodstein-Folgen | Die führende Null ist der Basiswechsel einer schwachen Goodstein-Folge mit gemischter Basis | Termination in Lean; Längenrekursion bewiesen und gerechnet |
+| Goodstein-Folgen | Die führende Null ist der Basiswechsel einer schwachen Goodstein-Folge mit gemischter Basis | Termination, Längenrekursion und Ackermann-Wachstum in Lean |
 | Burnside-Ring von $S_\infty$ (Harman–Snowden) | Gestalt-Halbring und Auswertung: Gestalten sind Mengen von Injektionen, der Wert ist das Maß $\mu_{n+1}$ | Übersetzung; die Horizonte haben dort kein Gegenstück |
 | q-Kombinatorik | Affine Rekursion heißt, die Gewichte sind q-fallende Fakultäten; die Produktformel ist explizit | bewiesen und gerechnet; vermutlich Elliott 2014 in anderer Normierung |
 | Informatik | Das Fakultätssystem ist das Rangsystem des Myrvold–Ruskey-Algorithmus; die Ziffern sind die Fisher–Yates-Wahlen | exhaustiv geprüft, an der Quelle bestätigt |
@@ -175,6 +175,42 @@ gilt $G_d(k)=G_{d-1}^{\,k+1}(k)$.
 | klassisch (Basis $k$) | $2^c(k+1)-1$ | $(k+1)2^{k+1}-1$ |
 | $2j$ | $3^c(n+1)-1$ | $(n+1)9^n-1$ |
 | $2^j$ | $F_1(n)=n+2^{n+1}$ | Turm der Höhe etwa $2^n$ |
+
+**In Lean** (`GoodsteinLaenge.lean`, `GoodsteinWachstum.lean`,
+`GoodsteinSchranke.lean`, `GoodsteinSatz.lean`):
+- Die Rekursion ist bewiesen: Die Folge ab der Einheitsgestalt vom
+  Grad $d$ im Horizont $n$ erreicht die 0 im Horizont $F_d(n)$
+  (`goodsteinLength_unit`), für jede monotone Basisfolge. Für
+  beliebige Gestalten gilt die Verkettungsformel
+  (`goodsteinLength_eq_iterGF`).
+- Der Schritt selbst hat eine explizite Formel (`goodsteinStep_c`):
+  Die niedrigste besetzte Stelle sinkt um eins, alle Stellen darunter
+  springen auf ihr Maximum.
+- $F_1(n)=2n+2$ und $F_2(n)=(n+2)2^{n+1}-2$ im Fakultätssystem
+  (`gF_fak_one`, `gF_fak_two`).
+
+**Satz S53 (Ackermann-Wachstum, Lean).** Mit der
+Ackermann-Péter-Funktion $A$ gilt im Fakultätssystem
+
+$$A(d,k)+d\;\le\;F_d(k+d)\;<\;A(3d+1,\,k+d).$$
+
+- Die untere Schranke gilt für jede Basisfolge mit $b_j\ge j+1$
+  (`ack_add_le_gF`), die obere im Fakultätssystem
+  (`gF_fak_lt_ack_three`).
+- Jedes einzelne $F_d$ ist primitiv-rekursiv (`nat_primrec_gF_fak`).
+- Entlang der Diagonale nicht: Zu jeder primitiv-rekursiven Funktion
+  $f$ gibt es ein $N$, sodass für alle $n\ge N$ die Folge ab
+  $(2n+2)^{\underline n}$ im Horizont $2n+1$ mehr als $f(n)$ Schritte
+  braucht (`exists_lt_goodsteinLength`,
+  `not_nat_primrec_goodsteinLength`).
+
+Daraus folgt mit dem Satz von Parsons (die in $I\Sigma_1$ beweisbar
+totalen Funktionen sind genau die primitiv-rekursiven), dass
+$I\Sigma_1$ nicht beweist, dass alle Hori-Goodstein-Folgen des
+Fakultätssystems enden. Das Enden jeder einzelnen Folge ist dagegen
+beweisbar. Dieser letzte Schritt ist das
+Standardargument wie bei den klassischen schwachen Folgen und nicht
+formalisiert.
 
 **Befunde:**
 - **Gleiche Stufe wie klassisch.** Mit $h=n+2$ bzw. $h=k+1$ gelten
@@ -340,7 +376,8 @@ Permutationsränge beim Übergang von $S_N$ zu $S_{N+1}$ verhalten.
 - gemischte Basen; dass der Wert der Rang ist (gilt in jedem
   Stellenwertsystem); das Unranking-System von Myrvold–Ruskey
 - Normen und die Wohlordnung von $\omega^\omega$; schwache
-  Goodstein-Folgen und ihre Hardy-Längen
+  Goodstein-Folgen, ihre Hardy-Längen und ihre Unbeweisbarkeit in
+  $I\Sigma_1$
 - die Linearisierung fallender Fakultäten, die FI-Zerlegung, die
   Fahnenzählungen
 - die Maße auf $S_\infty$-Mengen (Harman–Snowden)
@@ -350,8 +387,8 @@ Permutationsränge beim Übergang von $S_N$ zu $S_{N+1}$ verhalten.
 - die Lesart „Wert = Rang, Gestalt = Ordinalzahl“ mit der Max-Norm
   $\sigma$, und die Seitentreue als Unverträglichkeit von Rang- und
   Ordinalarithmetik bei freiem Horizont
-- Goodstein-Folgen mit gemischter Basis, mit Längenrekursion und
-  Stufensprung. Vorbehalt: Meskens–Weiermann 2015 haben wir nicht
+- Goodstein-Folgen mit gemischter Basis, mit Längenrekursion,
+  Ackermann-Wachstum (S53) und Stufensprung. Vorbehalt: Meskens–Weiermann 2015 haben wir nicht
   gelesen.
 - die Umkehrung „gradtreues Gestaltprodukt in ℕ ⇒ affine Rekursion“
   als Charakterisierung. Sie ist elementar.

@@ -7,3 +7,8 @@ import Horimetrik.Inversionsfolgen
 import Horimetrik.Koordinaten
 import Horimetrik.Basen
 import Horimetrik.Ordnung
+import Horimetrik.GoodsteinF
+import Horimetrik.GoodsteinLaenge
+import Horimetrik.GoodsteinWachstum
+import Horimetrik.GoodsteinSatz
+import Horimetrik.GoodsteinSchranke

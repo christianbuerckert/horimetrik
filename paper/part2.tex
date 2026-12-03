@@ -52,7 +52,7 @@ documents \texttt{basen.md} and \texttt{einbettung.md} (in German).
 
 \section{Machine-checked proofs}
 
-The directory \texttt{lean/} contains Lean~4/Mathlib proofs of 67
+The directory \texttt{lean/} contains Lean~4/Mathlib proofs of 81
 theorems. They depend only on the three standard axioms, which
 continuous integration checks. This settles open question~(7) of the
 preprint. Covered are the encoding theorems, the product formula, both
@@ -228,16 +228,57 @@ $0$.
 \end{satz}
 
 \noindent
-By Theorem~\ref{thm:C} a step decreases the ordinal. For the lengths
-(paper; computed against step-by-step simulation), note that every
-step raises the horizon by one. Let $F_d(n)$ be the final horizon when
-starting in horizon $n$ from the shape with $c_d=1$ and all other
-coefficients zero ($d<n$). Then
+By Theorem~\ref{thm:C} a step decreases the ordinal. Every step raises
+the horizon by one, so the length of a sequence is its final horizon
+minus its starting horizon. Define, with the exponent denoting
+iteration,
 \[
-F_0(n)=n+1,\qquad F_d(n)=F_{d-1}^{\,b_{n+2-d}}(n),
+F_0(n)=n+1,\qquad F_d(n)=F_{d-1}^{\,b_{n+2-d}}(n)
 \]
-where the exponent denotes iteration. In the factorial system
-$F_1^{\,c}(n)=2^c(n+2)-2$ and $F_2(n)=(n+2)\,2^{n+1}-2$. For the
+(for $n\ge d-1$, so that the index is at least $1$; the Lean version
+truncates the index at $0$). Let $A$ be the Ackermann--P\'eter function: $A(0,n)=n+1$,
+$A(m{+}1,0)=A(m,1)$, $A(m{+}1,n{+}1)=A(m,A(m{+}1,n))$.
+
+\begin{satz}[Lean]\label{thm:E}
+\leavevmode
+\begin{enumerate}
+\item For every non-decreasing base sequence, the sequence starting
+  in horizon $n$ from the shape with $c_d=1$ and all other
+  coefficients zero ($d<n$) reaches $0$ in horizon $F_d(n)$. For an
+  arbitrary shape $c$ in horizon $n$ the final horizon is, with $D$
+  the degree of $c$,
+  \[F_D^{\,c_D}\circ\cdots\circ F_1^{\,c_1}\circ F_0^{\,c_0}\,(n).\]
+\item In the factorial system
+  $A(d,k)+d\le F_d(k+d)<A(3d+1,\,k+d)$ for all $d$ and $k$. The lower
+  bound holds for every base sequence with $b_j\ge j+1$.
+\item In the factorial system every single $F_d$ is primitive
+  recursive. But for every primitive recursive $f$ there is $N$ such
+  that for all $n\ge N$ the sequence starting in horizon $2n+1$ from
+  the shape with $c_n=1$ and all other coefficients zero, that is
+  from the number $\ff{(2n+2)}{n}$,
+  takes more than $f(n)$ steps to reach $0$.
+\end{enumerate}
+\end{satz}
+
+\noindent
+So the lengths are Ackermannian, as for the classical weak Goodstein
+sequences. Part~(3) is the machine-checked half of an unprovability
+statement. Whether a sequence has reached $0$ after $k$ steps is a
+primitive recursive, hence $\Sigma_1$, condition on the starting point
+and $k$, so termination of all sequences is a $\Pi_2$ sentence. By
+Parsons' theorem~\cite{Pa} the provably total functions of $I\Sigma_1$
+are exactly the primitive recursive ones. If $I\Sigma_1$ proved
+termination, the length would be a primitive recursive function of the
+starting point, and hence of $n$ along the starting points of part~(3),
+which depend primitive recursively on $n$. This contradicts part~(3).
+Hence $I\Sigma_1$ does not prove that all Goodstein sequences of the
+factorial system terminate. This last step is not formalised here. It
+is the standard argument; \cite{FDW} argue in the same way for the
+classical weak sequences (their Corollary~7.13, with a Hardy-function
+bound on the provably total functions in place of Parsons' theorem).
+
+In the factorial system $F_1(n)=2n+2$ and $F_2(n)=(n+2)\,2^{n+1}-2$
+(Lean), and $F_1^{\,c}(n)=2^c(n+2)-2$ (paper). For the
 classical weak process let $G_d(k)$ be the final base when starting
 from $k^d$ in base $k$; then $G_d(k)=G_{d-1}^{\,k+1}(k)$ and
 $G_2(k)=(k+1)\,2^{k+1}-1$. In the coordinates $h=n+2$ and $h=k+1$ the
@@ -316,7 +357,8 @@ digit system itself (it is the rank system of~\cite{MR}); the height
 $\sigma$ on permutations (it counts leading fixed points); the
 linearisation of falling factorials and its reading through
 injections; norms and the well-ordering of $\omega^\omega$; weak
-Goodstein sequences and their Hardy lengths (see e.g.~\cite{FDW});
+Goodstein sequences, their Hardy lengths and their unprovability in
+$I\Sigma_1$ (see e.g.~\cite{FDW});
 very likely the $q$-product formula~\cite{E}.
 
 \emph{Possibly new,} as far as a literature search on 3~December 2026
@@ -324,8 +366,9 @@ went: the side-fidelity theorem itself, for the factorial system and,
 by Theorem~\ref{thm:A} and Proposition~\ref{prop:B}, for bases with
 $b_j\to\infty$; the reading of the horizons as balls of
 $\omega^\omega$ for $\sigma$; and Goodstein sequences for mixed-radix
-systems with their length recursion (caveat: I have not
-read~\cite{MW}). None of this is deep, and the proofs are short. I
+systems with their length recursion and Ackermannian growth
+(Theorem~\ref{thm:E}; caveat: I have not read~\cite{MW}). The growth
+is what one expects from the classical case. None of this is deep, and the proofs are short. I
 would be grateful for pointers to places where these statements
 already appear.
 
@@ -356,6 +399,9 @@ tensor categories}, arXiv:2204.04526.
 \bibitem{MW} F.~Meskens, A.~Weiermann: \emph{Classifying phase
 transition thresholds for Goodstein sequences and hydra games}, in:
 Gentzen's Centenary, Springer, 2015. (Not read; cited after~\cite{FDW}.)
+\bibitem{Pa} C.~Parsons: \emph{On a number theoretic choice schema and
+its relation to induction}, in: Intuitionism and Proof Theory,
+North-Holland, 1970, 459--473. (Standard reference; not consulted.)
 \bibitem{MR} W.~Myrvold, F.~Ruskey: \emph{Ranking and unranking
 permutations in linear time}, Inf.\ Process.\ Lett.\ 79 (2001),
 281--284.

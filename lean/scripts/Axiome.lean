@@ -97,3 +97,19 @@ open Horimetrik
 #print axioms Basen.goodstein_fak
 #print axioms Basen.toOrd_lt_toOrd_iff
 #print axioms Basen.toOrd_lt_omega0_opow_omega0
+
+-- Goodstein-Längen und Wachstum (S50, S53)
+#print axioms Basen.goodsteinStep_c
+#print axioms Basen.goodsteinLength_unit
+#print axioms Basen.goodsteinLength_eq_iterGF
+#print axioms Basen.gF_fak_one
+#print axioms Basen.gF_fak_two
+#print axioms Basen.ack_add_le_gF
+#print axioms Basen.diagStart_val
+#print axioms Basen.goodsteinLength_diagStart
+#print axioms Basen.exists_lt_goodsteinLength
+#print axioms Basen.not_nat_primrec_goodsteinLength
+#print axioms Basen.gF_fak_lt_ack_three
+#print axioms Basen.ack_add_le_gF_fak_lt_ack
+#print axioms Basen.goodsteinLength_unit_lt_ack
+#print axioms Basen.nat_primrec_gF_fak
