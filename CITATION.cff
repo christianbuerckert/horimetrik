@@ -37,4 +37,4 @@ identifiers:
     value: 10.5281/zenodo.21400755
     description: "Zenodo archive (books and paper)"
 date-released: "2026-07-14"
-version: "0.35"
+version: "0.36"

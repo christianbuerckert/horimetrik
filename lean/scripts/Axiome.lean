@@ -127,3 +127,7 @@ open Horimetrik
 #print axioms Erblich.goodstein
 #print axioms Erblich.nsigma_ofShape
 #print axioms Erblich.ofShape_lt_ofShape_iff
+#print axioms Basen.exists_primrec_bound_of_trap
+#print axioms Basen.ack_pow_le_gF
+#print axioms Basen.not_exists_primrec_bound_of_pow
+#print axioms Basen.not_exists_primrec_bound_sqrt

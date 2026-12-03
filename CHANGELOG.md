@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.36, 4. Dezember 2026, Schwelle von beiden Seiten in Lean, Gutachten
+
+- **S57 Kern in Lean** (`GoodsteinPolynom.lean`): allgemeines
+  Fallenkriterium; polynomiale Basen (b_j^p ≥ j) haben keine
+  primitiv-rekursive Schranke, Beispiel Wurzel-Basis. Zusammen mit
+  S54: logarithmisch harmlos, polynomial Ackermann-artig
+- **Gutachten** (Opus) zu den Papierbeweisen S57 und S58: S57 trägt;
+  S58 trägt mit Korrekturen (ein fehlendes Monotonie-Lemma), die noch
+  einzuarbeiten sind; Klassifikationssatz für PA an der Quelle geprüft
+- **Bekanntheit:** Der Kern von S57 steht bei Kojman–Omri und
+  Omri–Weiermann; in `goodstein.md` vermerkt
+- Lean prüft jetzt 97 Sätze
+
 ## 0.35, 4. Dezember 2026, Goodstein: Schwelle, Hardy-Hierarchie, erbliche Fassung
 
 - **Neues Arbeitsdokument `goodstein.md`** mit dem Stand zu Länge und

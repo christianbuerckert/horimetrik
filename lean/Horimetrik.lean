@@ -15,3 +15,4 @@ import Horimetrik.GoodsteinSchranke
 import Horimetrik.GoodsteinSchwelle
 import Horimetrik.GoodsteinHardy
 import Horimetrik.Erblich
+import Horimetrik.GoodsteinPolynom

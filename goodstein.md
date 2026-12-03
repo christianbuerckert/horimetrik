@@ -8,8 +8,10 @@ und zieht dann vom Wert eins ab (`einbettung.md`, E2).
 **Status der Aussagen:**
 - **Lean:** maschinengeprüft, nur Standardaxiome.
 - **Papier:** Beweis aus dieser Arbeitssitzung (Fable), numerisch
-  kontrolliert, aber nicht gegengelesen und nicht formalisiert. Die
-  Ausarbeitungen liegen noch nicht im Repo.
+  kontrolliert. Ein unabhängiges Gutachten (Opus, 04.12.2026) hat beide
+  Ausarbeitungen Schritt für Schritt geprüft und mit eigenen Skripten
+  nachgerechnet. Die Ausarbeitungen liegen noch nicht im Repo, weil die
+  Korrekturen aus dem Gutachten noch einzuarbeiten sind.
 
 Zwei der Ideen stammen von GPT (OpenAI): das Gegenbeispiel mit
 logarithmischen Basen über einen festen Horizont und die erbliche Norm.
@@ -38,7 +40,7 @@ mit diesen drei Gesetzen ist gleich dem Endhorizont (`hardy_unique`).
 Die Basen stehen als Faktor in den Fundamentalfolgen. Deshalb bestimmt
 ihr Wachstum das Wachstum der Längen.
 
-## 3. Die Schwelle (S54 Lean, S57 Papier)
+## 3. Die Schwelle (S54 und der Kern von S57 in Lean, Rest Papier)
 
 **Lean:**
 - **Falle im festen Horizont** (`goodsteinLength_le_evb`): Gilt
@@ -52,26 +54,44 @@ ihr Wachstum das Wachstum der Längen.
 - **Fakultätssystem:** Es gibt keine primitiv-rekursive Schranke in
   Abhängigkeit vom Horizont (`not_exists_primrec_bound_fak`).
 
+- **Allgemeines Fallenkriterium** (`exists_primrec_bound_of_trap`):
+  Gibt es zu jedem $n$ primitiv-rekursiv ein $H$ mit $b_H^n+n\le H$,
+  dann sind die Längen primitiv-rekursiv beschränkt.
+- **Polynomiale Basen** (`ack_pow_le_gF`,
+  `not_exists_primrec_bound_of_pow`): Aus $b_j^p\ge j$ für alle $j$
+  folgt $A(d,k)^p+p+d-1\le F_{p+d}(k^p+p+d-1)$, und es gibt keine
+  primitiv-rekursive Schranke. Beispiel ist die Wurzel-Basis
+  $\lfloor\sqrt j\rfloor+2$ (`not_exists_primrec_bound_sqrt`).
+
 Unbeschränkte Basen allein genügen also nicht. Es kommt darauf an, wie
-schnell sie wachsen.
+schnell sie wachsen: logarithmisch ist harmlos, polynomial ist
+Ackermann-artig.
 
 **Papier:** Sei $J_p$ das größte $J$ mit $b_j^p\ge j$ für alle
 $1\le j\le J$, und $E(n)$ der größte Endhorizont über alle Starts im
 Horizont $n$.
 - **Satz A:** $E(n)\le n-1+J_{n+1}/2$.
-- **Satz B:** Aus $b_j^p\ge j$ für alle $j$ folgt
-  $A(d,k)^p+p+d-1\le F_{p+d}(k^p+p+d-1)$. Polynomial wachsende Basen
-  geben also Ackermann-artige Längen.
+- **Satz B** steht inzwischen in Lean, siehe oben.
 - **Satz C (Phasenübergang):** Die Längen sind genau dann
   primitiv-rekursiv beschränkt, wenn alle $J_p$ endlich sind und
   $p\mapsto J_p$ primitiv-rekursiv beschränkt ist.
 - Es zählt der erste Austritt aus der Wurzelschranke, nicht das
   Wachstum überall.
 
-**Vorbehalt:** Der Kern ist sehr wahrscheinlich bekannt. Omri und
-Weiermann haben Phasenübergänge für Hierarchien dieser Bauart
-untersucht. Diese Arbeiten sind nicht gelesen, die Angabe stammt aus dem
-Gedächtnis. Neu wäre höchstens die Fassung für ein Stellenwertsystem.
+Das Gutachten bestätigt die Sätze A und C und das Plateau-Beispiel;
+die Beweise sind vollständig.
+
+**Bekanntheit**, im Gutachten an den Quellen geprüft:
+- Satz B ist im Kern bekannt. Kojman und Omri (arXiv:math/0505086,
+  Claim 2.6) zeigen Ackermann-Wachstum für die Iteration mit
+  $\lfloor n^{1/t}\rfloor$ mit derselben Technik. Die Zeitschriftenfassung
+  ist Kojman, Lee, Omri, Weiermann, JCTA 115 (2008).
+- Omri und Weiermann, APAL 158 (2009), behandeln genau diesen Typ von
+  Schwelle zwischen primitiv-rekursiv und Ackermann-artig. Gelesen ist
+  davon nur die Zusammenfassung.
+- Eigen ist erkennbar nur die Bedingung über den ersten Austritt $J_p$
+  statt über das letzte Überschreiten, und die Fassung für ein
+  Stellenwertsystem.
 
 ## 4. Die erbliche Fassung bis $\varepsilon_0$ (S56 Lean, S58 Papier)
 
@@ -99,8 +119,17 @@ Stelle $\gamma$ hat den Ziffernbereich $0,\ldots,n-\sigma(\gamma)$.
   die Diagonale liegt über $F_{\varepsilon_0}(\lfloor\sqrt n\rfloor-2)$.
 - **Folgerung:** Die Peano-Arithmetik beweist nicht, dass alle
   erblichen Hori-Goodstein-Folgen enden. Der Schluss benutzt den
-  Klassifikationssatz für die beweisbar totalen Funktionen von PA, der
-  hier nur aus dem Gedächtnis zitiert ist.
+  Klassifikationssatz: Jede in PA beweisbar totale Funktion liegt
+  schließlich unter $H_{\varepsilon_0}$. Das Gutachten hat ihn an einer
+  Quelle nachgelesen (Fernández-Duque und Weiermann, arXiv:2203.07758,
+  Abschnitt 10).
+
+**Urteil des Gutachtens:** Der Beweis trägt mit Korrekturen. Keine
+Aussage ist falsch. Es fehlt ein Lemma, nämlich dass $h_\alpha(n)$ auch
+im Argument $n$ monoton ist; es lässt sich per Induktion über $\alpha$
+beweisen. Dazu kommen zwei kleinere Lücken in Hilfsaussagen. Die
+numerischen Tests zu den Schranken sind schwach, weil fast alle Werte
+jenseits von $10^{60}$ liegen.
 
 **Einordnung:** Der beweistheoretische Gehalt ist Standard
 (normbeschränkter Abstieg in $\varepsilon_0$). Neu wäre höchstens die
@@ -109,9 +138,10 @@ insbesondere das Gestaltprodukt, überträgt sich nicht erkennbar.
 
 ## Offen
 
-- Die Papierbeweise zu S57 und S58 gegenlesen lassen, dann ins Repo
-  aufnehmen und formalisieren.
-- Die Literatur zu Phasenübergängen (Omri–Weiermann,
-  Meskens–Weiermann) lesen, bevor etwas als neu bezeichnet wird.
+- Die Korrekturen aus dem Gutachten in die Ausarbeitung zu S58
+  einarbeiten, dann ins Repo aufnehmen.
+- Omri–Weiermann 2009 und Meskens–Weiermann 2015 im Volltext lesen,
+  bevor etwas als neu bezeichnet wird.
+- Das Wachstum der erblichen Fassung ist nicht formalisiert.
 - Die genaue Stufe bei polynomialen Basen: Satz B verschenkt etwa zwei
   Stufen.
