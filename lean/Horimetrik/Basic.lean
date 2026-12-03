@@ -208,4 +208,66 @@ theorem ev_lt_of_sigma_le {n : ℕ} {c : Struk} (h : sigma c ≤ n) :
 theorem Hori.val_lt (h : Hori) : h.val < (h.n + 1).factorial :=
   ev_lt_of_sigma_le h.valid
 
+/-! ### σ-monotonicity and the one-point principle -/
+
+/-- **Register S15:** `σ(P + Q) ≥ max(σ(P), σ(Q))`. -/
+theorem sigma_le_sigma_add_left (c c' : Struk) : sigma c ≤ sigma (c + c') := by
+  rw [sigma_le_iff]
+  intro d hd
+  have h : (c + c') d ≠ 0 := by simp only [Finsupp.coe_add, Pi.add_apply]; omega
+  have := le_sigma h
+  simp only [Finsupp.coe_add, Pi.add_apply] at this
+  omega
+
+theorem sigma_le_sigma_add_right (c c' : Struk) : sigma c' ≤ sigma (c + c') := by
+  rw [add_comm]; exact sigma_le_sigma_add_left c' c
+
+/-- `σ(k · P) ≥ k` for `P ≠ 0`: the digit bound forces large coefficients into large
+horizons. -/
+lemma le_sigma_nsmul {c : Struk} (hc : c ≠ 0) (k : ℕ) : k ≤ sigma (k • c) := by
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · exact Nat.zero_le _
+  obtain ⟨d, hd⟩ := Finsupp.ne_iff.mp hc
+  have hd' : c d ≠ 0 := by simpa using hd
+  have hkd : (k • c) d ≠ 0 := by simp [hd', hk.ne']
+  have h1 := le_sigma hkd
+  have h2 : k ≤ (k • c) d := by
+    simp only [Finsupp.smul_apply, smul_eq_mul]
+    exact Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero hd')
+  omega
+
+/-- **One-point principle** (register S45). If `k · A` is representable in `H_T` and
+`A(T+1) = k` with `k ≥ 1`, then `A` is the constant `k`.
+
+Because `σ(k·A) ≥ max(k, σ(A))`, both `A` and the constant `k` are representable in `H_T`,
+and uniqueness of the Hori representation (`eq_of_ev_eq`) decides at the single point
+`T+1`. This replaces the book's argument that drives horizons to infinity. -/
+theorem const_of_one_point {A : Struk} {k T : ℕ} (hk : k ≠ 0)
+    (hv : sigma (k • A) ≤ T) (he : ev A (T + 1) = k) : A = Finsupp.single 0 k := by
+  have hA : A ≠ 0 := by rintro rfl; simp at he; exact hk he.symm
+  have h1 : sigma A ≤ T := by
+    obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+    rw [succ_nsmul] at hv
+    exact (sigma_le_sigma_add_right _ _).trans hv
+  have h2 : sigma (Finsupp.single 0 k) ≤ T := by
+    rw [sigma_single hk]; have := le_sigma_nsmul hA k; omega
+  exact eq_of_ev_eq h1 h2 (by simp [he])
+
+/-! ### Two special elements -/
+
+/-- `u = (1, 1)`: horizon 1, structure polynomial `1`, value 1 — the one in its smallest
+home. -/
+noncomputable def Hori.u : Hori := ⟨1, Finsupp.single 0 1, (sigma_single one_ne_zero).le⟩
+
+/-- `g = (2, X)`: horizon 2, structure polynomial `X`, value 3. -/
+noncomputable def Hori.g : Hori :=
+  ⟨2, Finsupp.single 1 1, by rw [sigma_single one_ne_zero]; rfl⟩
+
+@[simp] lemma Hori.u_n : Hori.u.n = 1 := rfl
+@[simp] lemma Hori.u_c : Hori.u.c = Finsupp.single 0 1 := rfl
+@[simp] lemma Hori.g_n : Hori.g.n = 2 := rfl
+@[simp] lemma Hori.g_c : Hori.g.c = Finsupp.single 1 1 := rfl
+@[simp] lemma Hori.u_val : Hori.u.val = 1 := by simp [Hori.val]
+@[simp] lemma Hori.g_val : Hori.g.val = 3 := by simp [Hori.val]
+
 end Horimetrik

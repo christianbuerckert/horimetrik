@@ -12,6 +12,10 @@ Besides value and shape, every Hori number has a third identity, its *fraction*
 `F(a) = ∑ a_i/(i+1)! = V_n(a)/(n+1)! ∈ [0, 1)` (Cantor's factorial fractions,
 register S28). The fraction carries no arithmetic of its own and cannot be interwoven with
 either side (paper App. C, book Anhang G.4/G.5).
+
+For S30 a single instance of left distributivity suffices (register S46,
+`side_fidelity_struct_frac_one_instance`); the decision at one point is the uniqueness of
+the Hori representation, as in the one-point principle (register S45).
 -/
 
 namespace Horimetrik
@@ -48,30 +52,22 @@ lemma Hori.val_mul_factorial_of_frac_eq {a b c : Hori} (h : c.frac = a.frac * b.
   rw [div_mul_div_comm, div_eq_div_iff hc (mul_ne_zero ha hb)] at h
   exact_mod_cast h
 
-/-- The unit `u = (1, 1)`: horizon `1`, structure polynomial `1`; value `1`, fraction `1/2`. -/
-private noncomputable def trU : Hori := ⟨1, Finsupp.single 0 1, (sigma_single one_ne_zero).le⟩
-
-private lemma trU_n : trU.n = 1 := rfl
-
-private lemma trU_c : trU.c = Finsupp.single 0 1 := rfl
-
-private lemma trU_val : trU.val = 1 := by simp [Hori.val, trU_c]
-
-private lemma trU_frac : trU.frac = 1 / 2 := by
-  rw [Hori.frac, trU_val, trU_n]
+/-- `F(u) = 1/2`. -/
+private lemma u_frac : Hori.u.frac = 1 / 2 := by
+  rw [Hori.frac, Hori.u_val, Hori.u_n]
   norm_num [Nat.factorial]
 
 /-- The chain `e_1 = u`, `e_{m+1} = e_m ⊕ u` (indexed from `0`: `trChain add m = e_{m+1}`). -/
 private noncomputable def trChain (add : Hori → Hori → Hori) : ℕ → Hori
-  | 0 => trU
-  | m + 1 => add (trChain add m) trU
+  | 0 => Hori.u
+  | m + 1 => add (trChain add m) Hori.u
 
 /-- **Register S29, part 1:** there is no fraction-carried addition on `ℋ`
 (`F(u) + F(u) = 1/2 + 1/2 = 1`, but every fraction is `< 1`). -/
 theorem not_exists_fracCarriedAdd : ¬ ∃ add : Hori → Hori → Hori, FracCarriedAdd add := by
   rintro ⟨add, hadd⟩
-  have h := (add trU trU).frac_lt_one
-  rw [hadd, trU_frac] at h
+  have h := (add Hori.u Hori.u).frac_lt_one
+  rw [hadd, u_frac] at h
   norm_num at h
 
 /-- **Register S29, part 2:** value-carried `⊕` with fraction-carried `⊗` violates left
@@ -84,30 +80,30 @@ theorem side_fidelity_value_frac (add mul : Hori → Hori → Hori)
   have he_val : ∀ m, (trChain add m).val = m + 1 := by
     intro m
     induction m with
-    | zero => exact trU_val
-    | succ m ih => rw [trChain, hadd, ih, trU_val]
-  obtain ⟨w, hw⟩ : ∃ w, (mul trU trU).val = w := ⟨_, rfl⟩
+    | zero => exact Hori.u_val
+    | succ m ih => rw [trChain, hadd, ih, Hori.u_val]
+  obtain ⟨w, hw⟩ : ∃ w, (mul Hori.u Hori.u).val = w := ⟨_, rfl⟩
   -- left distributivity + value-carried `⊕`: `val(u ⊗ e_m) = m · w`
-  have hmul_val : ∀ m, (mul trU (trChain add m)).val = (m + 1) * w := by
+  have hmul_val : ∀ m, (mul Hori.u (trChain add m)).val = (m + 1) * w := by
     intro m
     induction m with
     | zero => rw [trChain, hw]; ring
     | succ m ih => rw [trChain, hld, hadd, ih, hw]; ring
   -- `w ≥ 1`, since `F(u ⊗ u) = 1/4 ≠ 0`
   have hw_pos : 0 < w := by
-    have h := Hori.val_mul_factorial_of_frac_eq (hmul trU trU)
-    rw [trU_val, hw] at h
+    have h := Hori.val_mul_factorial_of_frac_eq (hmul Hori.u Hori.u)
+    rw [Hori.u_val, hw] at h
     rcases Nat.eq_zero_or_pos w with h0 | h0
     · rw [h0] at h
-      have := Nat.factorial_pos ((mul trU trU).n + 1)
+      have := Nat.factorial_pos ((mul Hori.u Hori.u).n + 1)
       omega
     · exact h0
   -- fraction-carried `⊗`: `(h_m+1)! = 2w · (N_m+1)!`
   have key : ∀ m, 2 * w * ((trChain add m).n + 1).factorial =
-      ((mul trU (trChain add m)).n + 1).factorial := by
+      ((mul Hori.u (trChain add m)).n + 1).factorial := by
     intro m
-    have h := Hori.val_mul_factorial_of_frac_eq (hmul trU (trChain add m))
-    rw [hmul_val, trU_val, he_val, trU_n] at h
+    have h := Hori.val_mul_factorial_of_frac_eq (hmul Hori.u (trChain add m))
+    rw [hmul_val, Hori.u_val, he_val, Hori.u_n] at h
     have h2 : (1 + 1).factorial = 2 := rfl
     rw [h2] at h
     apply Nat.eq_of_mul_eq_mul_left (Nat.succ_pos m)
@@ -122,44 +118,45 @@ theorem side_fidelity_value_frac (add mul : Hori → Hori → Hori)
     exact absurd (Nat.factorial_le (not_lt.mp hc)) (not_le.mpr hlt)
   have hk := key m
   have hpos := Nat.factorial_pos ((trChain add m).n + 1)
-  by_cases hh : (mul trU (trChain add m)).n ≤ (trChain add m).n
+  by_cases hh : (mul Hori.u (trChain add m)).n ≤ (trChain add m).n
   · -- `(h+1)! ≤ (N+1)! < 2w · (N+1)!`
     have := Nat.factorial_le (Nat.succ_le_succ hh)
     nlinarith
   · -- `h ≥ N + 1`, so `(N+2) · (N+1)! ≤ (h+1)! = 2w · (N+1)!`, i.e. `N + 2 ≤ 2w`
     rw [not_le] at hh
     have h3 := Nat.factorial_le
-      (show (trChain add m).n + 1 + 1 ≤ (mul trU (trChain add m)).n + 1 by omega)
+      (show (trChain add m).n + 1 + 1 ≤ (mul Hori.u (trChain add m)).n + 1 by omega)
     rw [Nat.factorial_succ ((trChain add m).n + 1), ← hk] at h3
     have : (trChain add m).n + 1 + 1 ≤ 2 * w := Nat.le_of_mul_le_mul_right h3 hpos
     omega
 
-/-- **Register S30 (trilogy keystone):** structure-carried `⊕` with fraction-carried `⊗`
-violates left distributivity, for every choice of horizon rules. -/
-theorem side_fidelity_struct_frac (add mul : Hori → Hori → Hori)
+/-- **Finite witness for S30** (register S46): the single instance
+`u ⊗ (u ⊕ u) = (u ⊗ u) ⊕ (u ⊗ u)` of left distributivity already fails. -/
+theorem side_fidelity_struct_frac_one_instance (add mul : Hori → Hori → Hori)
     (hadd : StructCarriedAdd add) (hmul : FracCarriedMul mul) :
-    ¬ LeftDistrib add mul := by
-  intro hld
+    mul Hori.u (add Hori.u Hori.u) ≠ add (mul Hori.u Hori.u) (mul Hori.u Hori.u) := by
+  intro hinst
   -- `f = u ⊕ u` has structure `2`, horizon `N ≥ σ = 2`, value `2`
-  have hfc : (add trU trU).c = Finsupp.single 0 2 := by
-    rw [hadd, trU_c, ← Finsupp.single_add]
-  have hN : 2 ≤ (add trU trU).n := by
-    have := (add trU trU).valid
+  have hfc : (add Hori.u Hori.u).c = Finsupp.single 0 2 := by
+    rw [hadd, Hori.u_c, ← Finsupp.single_add]
+  have hN : 2 ≤ (add Hori.u Hori.u).n := by
+    have := (add Hori.u Hori.u).valid
     rwa [hfc, sigma_single two_ne_zero] at this
-  have hfval : (add trU trU).val = 2 := by simp [Hori.val, hfc]
-  -- left distributivity + structure-carried `⊕`: `P_{u ⊗ f} = 2 · A`, `A = P_{u ⊗ u}`
-  have hgc : (mul trU (add trU trU)).c = (mul trU trU).c + (mul trU trU).c := by
-    rw [hld, hadd]
-  have hvalid := (mul trU (add trU trU)).valid
+  have hfval : (add Hori.u Hori.u).val = 2 := by simp [Hori.val, hfc]
+  -- the instance + structure-carried `⊕`: `P_{u ⊗ f} = 2 · A`, `A = P_{u ⊗ u}`
+  have hgc :
+      (mul Hori.u (add Hori.u Hori.u)).c = (mul Hori.u Hori.u).c + (mul Hori.u Hori.u).c := by
+    rw [hinst, hadd]
+  have hvalid := (mul Hori.u (add Hori.u Hori.u)).valid
   rw [hgc] at hvalid
-  have hgv : (mul trU (add trU trU)).val =
-      2 * ev (mul trU trU).c ((mul trU (add trU trU)).n + 1) := by
+  have hgv : (mul Hori.u (add Hori.u Hori.u)).val =
+      2 * ev (mul Hori.u Hori.u).c ((mul Hori.u (add Hori.u Hori.u)).n + 1) := by
     rw [Hori.val, hgc, ev_add]; ring
-  have h := Hori.val_mul_factorial_of_frac_eq (hmul trU (add trU trU))
-  rw [trU_val, trU_n, hfval, hgv] at h
-  generalize (mul trU (add trU trU)).n = T at h hvalid
-  generalize (add trU trU).n = N at h hN
-  generalize (mul trU trU).c = A at h hvalid
+  have h := Hori.val_mul_factorial_of_frac_eq (hmul Hori.u (add Hori.u Hori.u))
+  rw [Hori.u_val, Hori.u_n, hfval, hgv] at h
+  generalize (mul Hori.u (add Hori.u Hori.u)).n = T at h hvalid
+  generalize (add Hori.u Hori.u).n = N at h hN
+  generalize (mul Hori.u Hori.u).c = A at h hvalid
   -- fraction-carried `⊗`: `2 · A(T+1) · (N+1)! = (T+1)!`
   have h2 : (1 + 1).factorial = 2 := rfl
   rw [h2] at h
@@ -190,5 +187,12 @@ theorem side_fidelity_struct_frac (add mul : Hori → Hori → Hori)
     have := congrArg (· k) heq
     simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same] at this
     omega
+
+/-- **Register S30 (trilogy keystone):** structure-carried `⊕` with fraction-carried `⊗`
+violates left distributivity, for every choice of horizon rules. -/
+theorem side_fidelity_struct_frac (add mul : Hori → Hori → Hori)
+    (hadd : StructCarriedAdd add) (hmul : FracCarriedMul mul) :
+    ¬ LeftDistrib add mul := fun hld =>
+  side_fidelity_struct_frac_one_instance add mul hadd hmul (hld _ _ _)
 
 end Horimetrik

@@ -244,4 +244,88 @@ theorem sigma_eq_inv_stat (n : ℕ) (a : H n) (j₀ : Fin (n + 1)) (hj₀ : toIn
       rw [P_apply_rev] at this
       omega
 
+/-- The case `a = 0` of register S44: `σ(P_0) = 0`. -/
+theorem sigma_P_zero (n : ℕ) : sigma (P n 0) = 0 :=
+  Nat.le_zero.mp ((sigma_P_le_iff n 0 0).mpr fun _ hi => absurd rfl hi)
+
+/-- The Lehmer code of the identity is `0`. -/
+private lemma lehmer_one_val {N : ℕ} (j : Fin N) :
+    (lehmer (1 : Equiv.Perm (Fin N)) j : ℕ) = 0 := by
+  change ((Finset.Iio j).filter fun i =>
+    (1 : Equiv.Perm (Fin N)) j < (1 : Equiv.Perm (Fin N)) i).card = 0
+  rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  intro i hi
+  simp only [Equiv.Perm.coe_one, id_eq]
+  exact not_lt.mpr (Finset.mem_Iio.mp hi).le
+
+/-- `toInvSeq` of the Lehmer code without its first entry is the Lehmer code. -/
+private lemma toInvSeq_lehmer {n : ℕ} (π : Equiv.Perm (Fin (n + 1))) (j : Fin (n + 1)) :
+    toInvSeq n (fun i => lehmer π i.succ) j = lehmer π j := by
+  induction j using Fin.cases with
+  | zero => exact Subsingleton.elim (α := Fin 1) _ _
+  | succ i => rfl
+
+/-- **Register S44:** `σ` as a statistic on the permutations of `{0, …, n}`: `π ↦ σ(P_a)`, where
+`a` is the Lehmer code of `π` without its first entry (which is always `0`). -/
+noncomputable def permStat (n : ℕ) (π : Equiv.Perm (Fin (n + 1))) : ℕ :=
+  sigma (P n (fun i => lehmer π i.succ))
+
+/-- The permutation statistic in terms of the Lehmer code `e = lehmer π`:
+`σ = n - min_{e_j > 0} (j - e_j)` (0-based `j`). -/
+theorem permStat_eq (n : ℕ) (π : Equiv.Perm (Fin (n + 1))) (j₀ : Fin (n + 1))
+    (hj₀ : lehmer π j₀ ≠ 0)
+    (hmin : ∀ j, lehmer π j ≠ 0 → j₀.val - (lehmer π j₀ : ℕ) ≤ j.val - (lehmer π j : ℕ)) :
+    permStat n π = n - (j₀.val - (lehmer π j₀ : ℕ)) := by
+  have h := sigma_eq_inv_stat n (fun i => lehmer π i.succ) j₀
+    (by rw [toInvSeq_lehmer]; exact hj₀)
+    (fun j hj => by
+      rw [toInvSeq_lehmer, toInvSeq_lehmer]
+      exact hmin j (by rwa [toInvSeq_lehmer] at hj))
+  rw [toInvSeq_lehmer] at h
+  exact h
+
+/-- `permStat n π = 0` exactly for the identity (all Lehmer entries zero). -/
+theorem permStat_eq_zero_iff (n : ℕ) (π : Equiv.Perm (Fin (n + 1))) :
+    permStat n π = 0 ↔ π = 1 := by
+  constructor
+  · intro h
+    have ha : ∀ i : Fin n, (lehmer π i.succ : ℕ) = 0 := by
+      intro i
+      by_contra hne
+      have := (sigma_P_le_iff n 0 (fun i => lehmer π i.succ)).mp h.le i hne
+      omega
+    apply lehmer_injective
+    funext j
+    apply Fin.ext
+    rw [lehmer_one_val]
+    induction j using Fin.cases with
+    | zero => exact Nat.lt_one_iff.mp (lehmer π 0).isLt
+    | succ i => exact ha i
+  · rintro rfl
+    have h0 : (fun i : Fin n => lehmer (1 : Equiv.Perm (Fin (n + 1))) i.succ) = 0 :=
+      funext fun i => Fin.ext (lehmer_one_val _)
+    rw [permStat, h0, sigma_P_zero]
+
+/-- **Register S44** on `S_{n+1}`: the level sets of the statistic have size `r · r!`. -/
+theorem card_permStat_eq (n r : ℕ) (h1 : 1 ≤ r) (hr : r ≤ n) :
+    (Finset.univ.filter fun π : Equiv.Perm (Fin (n + 1)) => permStat n π = r).card =
+      r * r.factorial := by
+  rw [← card_sigma_eq n r h1 hr]
+  refine Finset.card_bij (fun π _ => fun i : Fin n => lehmer π i.succ) ?_ ?_ ?_
+  · intro π hπ
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hπ).2⟩
+  · intro π _ ρ _ h
+    apply lehmer_injective
+    funext j
+    induction j using Fin.cases with
+    | zero => exact Subsingleton.elim (α := Fin 1) _ _
+    | succ i => exact congrFun h i
+  · intro a ha
+    obtain ⟨π, hπ⟩ := (lehmer_bijective (n + 1)).2 (toInvSeq n a)
+    have hπa : (fun i : Fin n => lehmer π i.succ) = a := funext fun i => by rw [hπ]; rfl
+    refine ⟨π, ?_, hπa⟩
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+    rw [permStat, hπa]
+    exact (Finset.mem_filter.mp ha).2
+
 end Horimetrik

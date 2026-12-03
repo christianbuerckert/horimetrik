@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.29, 3. Dezember 2026, Ein-Punkt-Prinzip und endliche Zeugen (aus dem Review der Formalisierung)
+
+- **Review der Lean-Formalisierung** durch Fable (Anthropic): keine
+  Aussage falsch übersetzt oder schwächer als im Buch; die
+  Unmöglichkeitssätze sind nicht leer (jede Trageeigenschaft ist für sich
+  erfüllbar, jetzt als Satz `nonvacuous`)
+- **S45 Ein-Punkt-Prinzip** (neu, Lean): Ist k·A in H_T darstellbar und
+  A(T+1) = k ≥ 1, so ist A die Konstante k. Ersetzt in den Beweisen von
+  S18 und S31 das Treiben der Horizonte ins Unendliche; dasselbe Prinzip
+  trägt den kurzen S30-Beweis und steckt schon im Tiefengesetz (S33)
+- **S46 endliche Zeugen** (neu, Lean): S30 scheitert an der einen
+  Instanz u⊗(u⊕u), S31 an drei Instanzen; Fall (B) von S18 braucht statt
+  voller Kommutativität nur u⊗g = g⊗u
+- **S47 „genau zwei Rechenwelten“** als ein Lean-Satz
+  (`exactly_two_worlds`); dazu die Brücke Gestalt-/Wertkoordinaten,
+  S28 (Bruchkoordinate = Ziffernsumme), die K_V- und K_S-Ecken als
+  Isomorphismen, die explizite Produktformel für 𝒮 und σ als
+  Permutationsstatistik auf S_{n+1} mit Niveauzählung r·r!
+- **Neue Fragen:** V10′ (einseitig distributiver Mischfall B, offen),
+  V14 (Wert-⊕-Mischfälle ohne endliche Zeugen, vermutet)
+- **Erratum, im Buch noch nicht korrigiert:** Anhang J (Beweis von S44,
+  `buch/kapitel/a2-beweise.tex`, `book/chapters/a2-proofs.tex`) und
+  Paper Anhang F sagen „die Ziffern oberhalb Position r sind
+  erzwungen null“; richtig sind die führenden Positionen i ≤ n−r.
+  Die Zählung r·r! ist davon nicht betroffen
+- Lean-Proofs von S18 und S31 auf das Ein-Punkt-Prinzip umgestellt;
+  S15 nach `Basic.lean` verschoben
+
 ## 0.28, 3. Dezember 2026, Lean-4-Formalisierung der Kernsätze
 
 - **Neuer Ordner `lean/`:** Lean 4 + Mathlib (v4.36.0), 1.400 Zeilen,

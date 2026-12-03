@@ -6,7 +6,7 @@ Authors: Christian Felix Bürckert, Claude (Anthropic)
 import Horimetrik.Basic
 
 /-!
-# The structure semiring and the two side-pure semirings (register S3, S11, S15, S16)
+# The structure semiring and the two side-pure semirings (register S3, S11, S16)
 
 * `𝒮` is closed under multiplication: the product formula of falling factorials has
   non-negative integer structure constants (register S3).
@@ -81,12 +81,11 @@ theorem descFactorial_mul (x p q : ℕ) :
       rw [Nat.descFactorial_of_lt (by omega : p < k)]
       ring
 
-/-- **Register S3:** the product of two structure polynomials is again a structure
-polynomial (with coefficients in `ℕ`). -/
-theorem exists_ev_mul (c c' : Struk) : ∃ c'' : Struk, ∀ x, ev c'' x = ev c x * ev c' x := by
-  refine ⟨∑ d ∈ c.support, ∑ e ∈ c'.support, ∑ j ∈ Finset.range (min d e + 1),
-    Finsupp.single (d + e - j) (c d * c' e * (d.choose j * e.choose j * j.factorial)), ?_⟩
-  intro x
+/-- The explicit product formula evaluates to the product of the values. -/
+lemma ev_mul_formula (c c' : Struk) (x : ℕ) :
+    ev (∑ d ∈ c.support, ∑ e ∈ c'.support, ∑ j ∈ Finset.range (min d e + 1),
+      Finsupp.single (d + e - j) (c d * c' e * (d.choose j * e.choose j * j.factorial))) x =
+      ev c x * ev c' x := by
   rw [ev_finset_sum]
   simp_rw [ev_finset_sum, ev_single]
   rw [show ev c x = ∑ d ∈ c.support, c d * x.descFactorial d from rfl,
@@ -98,23 +97,16 @@ theorem exists_ev_mul (c c' : Struk) : ∃ c'' : Struk, ∀ x, ev c'' x = ev c x
   refine Finset.sum_congr rfl fun j _ => ?_
   ring
 
+/-- **Register S3:** the product of two structure polynomials is again a structure
+polynomial (with coefficients in `ℕ`). -/
+theorem exists_ev_mul (c c' : Struk) : ∃ c'' : Struk, ∀ x, ev c'' x = ev c x * ev c' x :=
+  ⟨_, ev_mul_formula c c'⟩
+
 /-- The product in `𝒮` (unique by `ev_injective`). -/
 noncomputable def Struk.mul (c c' : Struk) : Struk := Classical.choose (exists_ev_mul c c')
 
 theorem ev_mul (c c' : Struk) (x : ℕ) : ev (Struk.mul c c') x = ev c x * ev c' x :=
   Classical.choose_spec (exists_ev_mul c c') x
-
-/-- **Register S15:** `σ(P + Q) ≥ max(σ(P), σ(Q))`. -/
-theorem sigma_le_sigma_add_left (c c' : Struk) : sigma c ≤ sigma (c + c') := by
-  rw [sigma_le_iff]
-  intro d hd
-  have h : (c + c') d ≠ 0 := by simp only [Finsupp.coe_add, Pi.add_apply]; omega
-  have := le_sigma h
-  simp only [Finsupp.coe_add, Pi.add_apply] at this
-  omega
-
-theorem sigma_le_sigma_add_right (c c' : Struk) : sigma c' ≤ sigma (c + c') := by
-  rw [add_comm]; exact sigma_le_sigma_add_left c' c
 
 /-! ### Algebra of `Struk.mul` (via `ev_injective`) -/
 
@@ -137,6 +129,12 @@ theorem Struk.mul_zero (c : Struk) : Struk.mul c 0 = 0 := by
 
 theorem Struk.mul_one (c : Struk) : Struk.mul c (Finsupp.single 0 1) = c :=
   ev_injective fun x => by rw [ev_mul, ev_single]; simp
+
+/-- The product in `𝒮` is given by the product formula (no choice involved). -/
+theorem Struk.mul_eq (c c' : Struk) :
+    Struk.mul c c' = ∑ d ∈ c.support, ∑ e ∈ c'.support, ∑ j ∈ Finset.range (min d e + 1),
+      Finsupp.single (d + e - j) (c d * c' e * (d.choose j * e.choose j * j.factorial)) :=
+  ev_injective fun x => by rw [ev_mul, ev_mul_formula]
 
 /-! ### Value side (register S11) -/
 
@@ -247,6 +245,31 @@ theorem HoriV.KV_mul_KV (a b : HoriV) : a.KV.mul b.KV = a.mul b := rfl
 theorem HoriV.one_isKV : HoriV.one.KV = HoriV.one := by
   simp only [HoriV.one, HoriV.KV, mu_one]
 
+theorem HoriV.right_distrib (a b c : HoriV) : (a.add b).mul c = (a.mul c).add (b.mul c) := by
+  rw [HoriV.mul_comm (a.add b) c, HoriV.left_distrib, HoriV.mul_comm c a, HoriV.mul_comm c b]
+theorem HoriV.mul_zero (a : HoriV) : a.mul HoriV.zero = HoriV.zero := by
+  rw [HoriV.mul_comm, HoriV.zero_mul]
+
+/-- The `K_V`-fixed point `(μ(x), x)` of a natural number. -/
+def HoriV.fixV (x : ℕ) : HoriV := ⟨mu x, x, lt_factorial_mu x⟩
+
+/-- **Register S11:** the `K_V`-fixed points are exactly the image of `fixV`, and `fixV` is an
+isomorphism of `(ℕ, +, ·, 1)` onto them. -/
+theorem HoriV.range_fixV : Set.range HoriV.fixV = {a | a.KV = a} := by
+  ext a
+  simp only [Set.mem_range, Set.mem_ofPred_eq]
+  exact ⟨fun ⟨x, hx⟩ => hx ▸ rfl, fun h => ⟨a.x, h⟩⟩
+theorem HoriV.fixV_injective : Function.Injective HoriV.fixV := fun _ _ h => congrArg HoriV.x h
+theorem HoriV.fixV_add (x y : ℕ) : HoriV.fixV (x + y) = (HoriV.fixV x).add (HoriV.fixV y) := by
+  refine HoriV.ext ?_ rfl
+  simp only [HoriV.fixV, HoriV.add]
+  have h1 := mu_mono (show x ≤ x + y by omega)
+  have h2 := mu_mono (show y ≤ x + y by omega)
+  omega
+theorem HoriV.fixV_mul (x y : ℕ) : HoriV.fixV (x * y) = (HoriV.fixV x).mul (HoriV.fixV y) :=
+  rfl
+theorem HoriV.fixV_one : HoriV.fixV 1 = HoriV.one := HoriV.ext mu_one rfl
+
 /-! ### Structure side (register S16) -/
 
 /-- `(n,P) ⊞ (m,Q) = (max(n, m, σ(P+Q)), P+Q)`. -/
@@ -340,5 +363,23 @@ theorem Hori.fixS_boxplus (c c' : Struk) :
 
 theorem Hori.fixS_boxtimes (c c' : Struk) :
     (Hori.fixS c).boxtimes (Hori.fixS c') = Hori.fixS (Struk.mul c c') := rfl
+
+theorem Hori.right_distrib (a b c : Hori) :
+    (a.boxplus b).boxtimes c = (a.boxtimes c).boxplus (b.boxtimes c) := by
+  rw [Hori.boxtimes_comm (a.boxplus b) c, Hori.left_distrib, Hori.boxtimes_comm c a,
+    Hori.boxtimes_comm c b]
+theorem Hori.boxtimes_zero (a : Hori) : a.boxtimes Hori.zero = Hori.zero := by
+  rw [Hori.boxtimes_comm, Hori.zero_boxtimes]
+theorem Hori.one_eq_u : Hori.one = Hori.u := rfl
+
+/-- **Register S16:** the `K_S`-fixed points are exactly the image of `fixS`, and `fixS` is an
+isomorphism of `(𝒮, +, ·, 1)` onto them. -/
+theorem Hori.range_fixS : Set.range Hori.fixS = {a | a.KS = a} := by
+  ext a
+  simp only [Set.mem_range, Set.mem_ofPred_eq]
+  exact ⟨fun ⟨c, hc⟩ => hc ▸ rfl, fun h => ⟨a.c, h⟩⟩
+theorem Hori.fixS_injective : Function.Injective Hori.fixS := fun _ _ h => congrArg Hori.c h
+theorem Hori.fixS_one : Hori.fixS (Finsupp.single 0 1) = Hori.one :=
+  Hori.ext (sigma_single one_ne_zero) rfl
 
 end Horimetrik

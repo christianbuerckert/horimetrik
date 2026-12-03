@@ -19,14 +19,18 @@ Die IDs verweisen auf das Ergebnisregister [`REGISTER.md`](../REGISTER.md).
 | S2 | Auswertungssatz $V_n(a)=P_a(n+1)$; Rekursion $v_i=(i+1)v_{i-1}+a_i$ | `V_eq_ev`, `V_snoc` | `Codierung` |
 | S3 | $\mathcal S$ ist multiplikativ abgeschlossen; Produktformel der fallenden Fakultäten | `exists_ev_mul`, `descFactorial_mul` | `Halbringe` |
 | S4 | Darstellbarkeit: $P$ liegt in $H_n$ genau dann, wenn $\sigma(P)\le n$ | `representable_iff`, `exists_encode` | `Codierung` |
-| S11 | Wertseite: Halbring ohne Eins, $h\otimes(1,1)=K_V(h)$ | `HoriV.*` | `Halbringe` |
-| S15 | $\sigma(P+Q)\ge\max(\sigma P,\sigma Q)$ | `sigma_le_sigma_add_left` | `Halbringe` |
-| S16 | Strukturseite, Dualität: $h\boxtimes(1,1)=K_S(h)$, $K_S$ Homomorphismus | `Hori.boxplus`, `Hori.boxtimes`, … | `Halbringe` |
-| S18 | **Seitentreue-Satz**, Fall (A) und (B) | `side_fidelity_A`, `side_fidelity_B` | `Seitentreue` |
+| S11 | Wertseite: Halbring ohne Eins, $h\otimes(1,1)=K_V(h)$, $K_V$-Fixpunkte $\cong(\mathbb N,+,\cdot)$ | `HoriV.*`, `HoriV.fixV_*`, `Hori.vadd`, `Hori.vmul` | `Halbringe`, `Koordinaten` |
+| S15 | $\sigma(P+Q)\ge\max(\sigma P,\sigma Q)$ | `sigma_le_sigma_add_left` | `Basic` |
+| S16 | Strukturseite, Dualität: $h\boxtimes(1,1)=K_S(h)$, $K_S$ Homomorphismus, $K_S$-Fixpunkte $\cong\mathcal S$ | `Hori.boxplus`, `Hori.boxtimes`, `Hori.fixS_*`, … | `Halbringe` |
+| S18 | **Seitentreue-Satz**, Fall (A) und (B); (B) schon mit Vertauschbarkeit des einen Paars $(u,g)$ | `side_fidelity_A`, `side_fidelity_B`, `side_fidelity_B_pair` | `Seitentreue` |
 | S31 | Seitentreue, nichtkommutativer Fall (B) | `side_fidelity_B_noncomm` | `Seitentreue` |
 | S29 | Kein bruchgetragenes ⊕; Wert-⊕ mit Bruch-⊗ unerfüllbar | `not_exists_fracCarriedAdd`, `side_fidelity_value_frac` | `Trilogie` |
 | S30 | Struktur-⊕ mit Bruch-⊗ unerfüllbar (dreiseitige Seitentreue) | `side_fidelity_struct_frac` | `Trilogie` |
-| S44 | $H_n\cong$ Inversionsfolgen $\cong S_{n+1}$ (Lehmer-Code); $\#\{\sigma=r\}=r\cdot r!$; $\sigma$ als Permutationsstatistik | `toInvSeq_bijective`, `lehmer_bijective`, `card_sigma_eq`, `sigma_eq_inv_stat` | `Inversionsfolgen` |
+| S28 | Bruchkoordinate $F=V_n/(n+1)!=\sum a_i/(i+1)!$ (Cantor) | `Hori.frac_eq_digit_sum` | `Koordinaten` |
+| S44 | $H_n\cong$ Inversionsfolgen $\cong S_{n+1}$ (Lehmer-Code); $\#\{\sigma=r\}=r\cdot r!$; $\sigma$ als Permutationsstatistik auf $S_{n+1}$ | `toInvSeq_bijective`, `lehmer_bijective`, `card_sigma_eq`, `permStat`, `permStat_eq`, `card_permStat_eq` | `Inversionsfolgen` |
+| S45 | **Ein-Punkt-Prinzip:** ist $k\cdot A$ in $H_T$ darstellbar und $A(T+1)=k\ge1$, so ist $A=k$ | `const_of_one_point` | `Basic` |
+| S46 | Endliche Zeugen: S30 scheitert an einer Distributivitäts-Instanz, S31 an dreien | `side_fidelity_struct_frac_one_instance`, `side_fidelity_B_three_instances` | `Trilogie`, `Seitentreue` |
+| S47 | **Genau zwei Rechenwelten** in einem Satz; alle Trageeigenschaften einzeln erfüllbar (die Unmöglichkeitssätze sind nicht leer) | `exactly_two_worlds`, `nonvacuous` | `Koordinaten` |
 
 Alle Sätze hängen nur an den drei Standardaxiomen von Lean/Mathlib
 (`propext`, `Classical.choice`, `Quot.sound`); das prüft
@@ -63,7 +67,13 @@ lesen. Die Übersetzung trifft diese Entscheidungen:
   also über jede Wahl der Horizontregeln.
 - Die Wertseite (S11) rechnet in Wertkoordinaten $(n,x)$ mit
   $x<(n+1)!$ (`HoriV`). Dass beide Koordinaten dasselbe $\mathcal H$
-  beschreiben, ist S1 zusammen mit S4.
+  beschreiben, beweist `Hori.toV_bijective`; `Hori.vadd`, `Hori.vmul`
+  sind die Wertoperationen auf $\mathcal H$ selbst.
+- Die Bruchkoordinate ist als $F=V_n/(n+1)!$ definiert; dass das die
+  Ziffernsumme $\sum a_i/(i+1)!$ ist, beweist `Hori.frac_eq_digit_sum`.
+- Ein Unmöglichkeitssatz wäre leer, wenn schon seine
+  Trageeigenschaften für sich unerfüllbar wären. `nonvacuous` zeigt,
+  dass jede einzeln erfüllbar ist; erst die Distributivität scheitert.
 
 ## Was die Formalisierung ergeben hat
 
@@ -75,8 +85,22 @@ lesen. Die Übersetzung trifft diese Entscheidungen:
   $H_T$ darstellbar sind, erzwingt die Eindeutigkeit der Hori-Darstellung
   (S1) die Polynomgleichung $2A=X^{\underline k}$ — unmöglich mit
   ganzzahligen Ziffern.
-- Im Konstanzschritt von S18 („höchstens ein solcher Punkt“) ersetzt die
-  Abschätzung $x^{\underline d}\ge x+1-d$ das Monotonieargument.
+- **Ein Punkt genügt (S45).** Das Buch treibt in S18 und S31 Horizonte
+  ins Unendliche („multipliziert man … mit immer größeren Konstanten“).
+  Es reicht eine Konstante: Ist $k\cdot A$ in $H_T$ darstellbar und
+  $A(T+1)=k$, liegen $A$ und die Konstante $k$ beide in $H_T$, und die
+  Eindeutigkeit der Hori-Darstellung entscheidet an einem Punkt.
+  Dasselbe Prinzip trägt den kurzen S30-Beweis und steckt im Buch schon im
+  Tiefengesetz (S33).
+- **Endliche Zeugen (S46).** Die Mischfälle mit strukturgetragenem ⊕
+  scheitern an festen Gleichungen: S30 an der einen Instanz
+  $u\otimes(u\oplus u)$, S31 an drei. Fall (B) braucht statt voller
+  Kommutativität nur $u\otimes g=g\otimes u$. Für die Fälle mit
+  wertgetragenem ⊕ (S18 A, S29) wird vermutet, dass es solche endlichen
+  Zeugen nicht gibt (V14 in [`conjectures.md`](../conjectures.md)).
+- **Erratum im Buch** (Anhang J, Beweis von S44): „die Ziffern oberhalb
+  Position $r$ sind erzwungen null“ ist falsch herum; erzwungen null sind
+  die führenden Positionen $i\le n-r$. Die Zählung $r\cdot r!$ stimmt.
 
 ## Bauen
 
@@ -102,10 +126,16 @@ Machine-checked proofs (Lean 4 + Mathlib) of the core results of
 S4), the product formula and closure of the structure semiring (S3), the
 two side-pure semirings with the value/structure duality (S11, S15, S16),
 the **side-fidelity theorem** in all its forms (S18, S31) including the
-three-sided version with the fraction identity (S29, S30), and the
-inversion-sequence picture (S44: Lehmer code, level counts $r\cdot r!$).
+three-sided version with the fraction identity (S29, S30), the whole
+classification as one theorem (`exactly_two_worlds`, with a proof that
+the hypotheses are not vacuous), and the inversion-sequence picture
+(S44: Lehmer code, level counts $r\cdot r!$ on $S_{n+1}$).
 Every theorem depends only on `propext`, `Classical.choice` and
 `Quot.sound`. To check that the right things are proved, read
 `Horimetrik/Basic.lean` and the theorem statements; the translation
-choices are listed above. The formalization found a shorter proof of S30
-(no asymptotics: $m=2$ plus uniqueness of the representation suffices).
+choices are listed above. The formalization led to new mathematics: a
+**one-point principle** (S45) — uniqueness of the Hori representation
+decides a polynomial identity at a single point — which replaces every
+"drive the horizon to infinity" argument in the side-fidelity proofs, and
+**finite witnesses** (S46): the structure-⊕ mixed cases already fail on
+one resp. three instances of distributivity.

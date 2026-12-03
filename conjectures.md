@@ -201,3 +201,27 @@ sind die "tight entries" der Inversionsfolgen-Literatur
 (arXiv:1510.05434); σ misst den minimalen Abstand irgendeiner Ziffer
 zum Anschlag. Anschlussfrage an die middle order (arXiv:2405.08943):
 Ist σ eine Rang- oder Höhenfunktion in diesem Gitter?
+
+## V10′ — Einseitig distributiver Mischfall B (offen, 03.12.2026)
+
+Aus dem Fable-Review der Lean-Formalisierung. Die Obstruktion in S31
+braucht, dass P_{u⊗g} konstant ist, und das erzwingt nur die
+Rechts-Distributivität (Kette f_m ⊗ g). Mit Links-Distributivität
+allein ist die g-Kette widerspruchsfrei, von Hand etwa mit
+a⊗g_k = (v_a(H_k+1)−1, kX). Ob sich daraus eine vollständige
+Operation auf ℋ bauen lässt, ist offen. Deshalb hier als offene
+Frage geführt und nicht als Vermutung „unmöglich“.
+
+## V14 — Keine endlichen Zeugen auf der Wertseite (vermutet, 03.12.2026)
+
+Gegenstück zu S46. Die Mischfälle mit strukturgetragenem ⊕ scheitern
+an festen, selektorunabhängigen Gleichungen: S30 an einer Instanz,
+S31 an drei. Die Fälle mit wertgetragenem ⊕ (S18 A, S29) brauchen im
+Beweis Ketten e_m, deren Länge vom Selektor abhängt (r = val(g⊗u)
+bzw. (2w)!). **Vermutung:** Für Wert-⊕ mit Gestalt- oder Bruch-⊗ ist
+jede endliche Menge von Distributivitätsinstanzen durch geeignete
+Selektoren erfüllbar. Dann gäbe es zwei Sorten von Starrheit:
+lokal (Strukturseite) und nur global (Wertseite). Passend dazu sind
+die reinen Wertgleichungen punktweise lösbar, teils über
+Pell-Gleichungen (Buch Kap. 5, Spezifikation zu V9′).
+

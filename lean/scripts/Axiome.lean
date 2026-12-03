@@ -24,6 +24,7 @@ open Horimetrik
 #print axioms exists_encode
 #print axioms eq_of_ev_eq
 #print axioms ev_injective
+#print axioms const_of_one_point
 
 -- Halbringe (S3, S11, S15, S16)
 #print axioms descFactorial_mul
@@ -36,16 +37,23 @@ open Horimetrik
 #print axioms Hori.boxtimes_one_eq_KS
 #print axioms Hori.KS_boxtimes
 #print axioms Hori.no_one
+#print axioms HoriV.range_fixV
+#print axioms HoriV.fixV_mul
+#print axioms Hori.range_fixS
+#print axioms Struk.mul_eq
 
 -- Seitentreue (S18, S31)
 #print axioms side_fidelity_A
 #print axioms side_fidelity_B
 #print axioms side_fidelity_B_noncomm
+#print axioms side_fidelity_B_three_instances
+#print axioms side_fidelity_B_pair
 
 -- Trilogie (S29, S30)
 #print axioms not_exists_fracCarriedAdd
 #print axioms side_fidelity_value_frac
 #print axioms side_fidelity_struct_frac
+#print axioms side_fidelity_struct_frac_one_instance
 
 -- Inversionsfolgen (S44)
 #print axioms toInvSeq_bijective
@@ -53,3 +61,12 @@ open Horimetrik
 #print axioms card_sigma_le
 #print axioms card_sigma_eq
 #print axioms sigma_eq_inv_stat
+#print axioms permStat_eq
+#print axioms permStat_eq_zero_iff
+#print axioms card_permStat_eq
+
+-- Koordinaten (S28, S47)
+#print axioms Hori.toV_bijective
+#print axioms Hori.frac_eq_digit_sum
+#print axioms nonvacuous
+#print axioms exactly_two_worlds

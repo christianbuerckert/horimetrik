@@ -5,7 +5,8 @@ Status und einen Zielort im Buch. Neue Ergebnisse werden hier
 eingetragen, bevor sie irgendwo anders verwendet werden.
 
 Seit 0.28 (Dezember 2026) sind D1–D4, S1–S4, S11, S15, S16, S18, S29–S31
-und S44 zusätzlich in Lean 4 maschinell geprüft (`lean/README.md`).
+und S44 zusätzlich in Lean 4 maschinell geprüft, seit 0.29 auch S28 (Ziffernsumme),
+S45–S47 (`lean/README.md`).
 
 Statuscodes: **bewiesen** · **Skizze** (Beweisidee vorhanden, Ausarbeitung
 fehlt) · **vermutet** · **widerlegt** · **verworfen** · **offen**
@@ -73,6 +74,9 @@ fehlt) · **vermutet** · **widerlegt** · **verworfen** · **offen**
 | S42 | **Shift-Überlauf:** \(\Gamma_E(r)=r+\lfloor r^2/4\rfloor=\Gamma_\Delta(r{+}1)\) — Verschieben kostet wie Ableiten einen Horizont höher | bewiesen (14.07.2026) | Anhang H.6 | 4 |
 | S43 | **Hori-#P-Satz:** \(P\circ f\in\#P\) für \(f\in\#P\), \(P\in\mathcal S\) (elementarer Zeugen-Tupel-Beweis; folgt auch aus binomial-good, Ikenmeyer–Pak FOCS 2022); \(\mathcal S\subsetneq\) binomial-good via \(d!\mid b_d\) = geordnet statt ungeordnet; σ = **Zählbreite**, \(\mathcal C_r\) = endliche \#P-Operator-Hierarchie der Größe \((r{+}1)!\) | bewiesen (14.07.2026, GPT-Einordnung) | Anhang I | 4 |
 | S44 | **Inversionsfolgen-Einordnung:** \(H_n\cong\) Inversionsfolgen der Länge \(n{+}1\cong S_{n+1}\); \(\sigma(P_a)=n-\min_{e_j>0}((j{-}1)-e_j)\) als Permutationsstatistik; Niveauzählung \(\#\{\sigma=r\}=r\cdot r!\); \(\mathcal F_r\) = Hauptideal unter \(M_r\) im distributiven Gitter (middle order) | bewiesen (14.07.2026, exhaustiv bis \(n=6\)) | Anhang J | 9 |
+| S45 | **Ein-Punkt-Prinzip:** ist \(k\cdot A\) in \(H_T\) darstellbar und \(A(T{+}1)=k\ge1\), so ist \(A\) die Konstante \(k\) — die Eindeutigkeit der Hori-Darstellung entscheidet an einem einzigen Punkt. Ersetzt die Unendlichkeitsargumente in Anhang E (S18, S31) und G.5 (S30); dasselbe Prinzip steckt im Tiefengesetz-Beweis (S33) | bewiesen (03.12.2026, Lean `const_of_one_point`; aus dem Fable-Review der Formalisierung) | Lean `Basic` | 5 (Anhang E, noch nicht im Buch) |
+| S46 | **Endliche Zeugen der Strukturseite:** Struktur-⊕ mit Bruch-⊗ scheitert an der einen Instanz \(u\otimes(u\oplus u)\); Struktur-⊕ mit Wert-⊗ an drei Instanzen (zwei rechts-, eine linksdistributiv); Fall (B) braucht nur Links-Distributivität und \(u\otimes g=g\otimes u\) statt voller Kommutativität | bewiesen (03.12.2026, Lean) | Lean `Seitentreue`, `Trilogie` | 5 (noch nicht im Buch) |
+| S47 | **Genau zwei Rechenwelten** als ein Satz: Wert- und Gestaltwelt tragen je eine gesetzestreue Arithmetik, keine Mischung aus Wert, Gestalt und Bruch tut es, der Bruch hat keine Addition; jede Trageeigenschaft ist für sich erfüllbar, die Unmöglichkeitssätze sind also nicht leer | bewiesen (03.12.2026, Lean `exactly_two_worlds`, `nonvacuous`) | Lean `Koordinaten` | 5 |
 
 ## Vermutungen
 
@@ -93,9 +97,11 @@ Details in `conjectures.md`.
 | V8 | Existiert eine Arithmetik, für die \(K_S\) Homomorphismus ist? | **beantwortet: ja** (Satz S16, Dualitätssatz) |
 | V9 | Seitentreue: gesetzestreue Arithmetiken mischen Wert- und Strukturseite nie | **BEWIESEN** als Satz S18 (Anhang E); V9′ negativ beantwortet |
 | V10 | Nichtkommutativer Mischfall B | **beantwortet: NEIN** unter Halbring-Axiomen (Satz S31); nur einseitig-distributive Kuriosität außerhalb der Axiomatik denkbar |
+| V10′ | Einseitig (nur links) distributiver, nichtkommutativer Mischfall B: erfüllbar? | offen (03.12.2026: die Links-Kette ist widerspruchsfrei, eine Konstruktion fehlt) |
 | V11 | Interchange-Defekt: \(\Omega(h)\ge0\) | **BEWIESEN** als Satz S27 (Anhang F.8) |
 | V12 | Dreiseitige Seitentreue (Wert/Gestalt/Bruch) | **BEWIESEN** (S29 + S30, Anhang G.4/G.5) — die Seitentreue ist eine Trilogie |
 | V13 | Entspricht \(\sigma\) unter der Inversionsfolgen-Bijektion einer klassischen Permutationsstatistik? | offen (S44 gibt Formel + Verteilung \(r\cdot r!\), aber keine Identifikation) |
+| V14 | Die Wert-⊕-Mischfälle (S18 A, S29) haben keine endlichen Zeugen: jede endliche Menge von Distributivitätsinstanzen ist erfüllbar | vermutet (03.12.2026, Fable-Review; Gegenstück zu S46) |
 
 ## Gegenbeispiele
 
