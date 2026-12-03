@@ -262,11 +262,15 @@ $n=3$ ($b_1$ frei, wie in `basen.md`), dann gilt sie ab $n=d+e+1$.
 | $\alpha=0$ | nur $\lambda_0=q^{de}$ (z. B. $2^j$) |
 | $\alpha<0$ | die Formel gilt weiter, aber mit Vorzeichen |
 
-**Umkehrung, elementar.** Schon $X\cdot X$ erzwingt die Rekursion:
-$b_n^2=\lambda_2b_nb_{n-1}+\lambda_1b_n+\lambda_0$ gibt $b_n\mid\lambda_0$
-für alle $n$. Bei unbeschränktem $b$ ist also $\lambda_0=0$ und
-$b_n=\lambda_2b_{n-1}+\lambda_1$. Bei unbeschränktem $b$ gibt es ein Gestaltprodukt mit Koeffizienten
-in ℕ deshalb genau bei affiner Rekursion mit $\alpha\ge0$, $q\ge1$.
+**Umkehrung, elementar, für gradtreue Produkte.** Ist $X\cdot X$ eine
+Kombination von Gewichten vom Grad höchstens 2, dann gibt
+$b_n^2=\lambda_2b_nb_{n-1}+\lambda_1b_n+\lambda_0$ die Teilbarkeit
+$b_n\mid\lambda_0$ für alle $n$. Bei unbeschränktem $b$ ist also $\lambda_0=0$ und
+$b_n=\lambda_2b_{n-1}+\lambda_1$. Bei unbeschränktem $b$ gibt es ein gradtreues Gestaltprodukt mit
+Koeffizienten in ℕ deshalb genau bei affiner Rekursion mit
+$\alpha\ge0$, $q\ge1$. Ohne die Gradbedingung reicht $X\cdot X$ allein
+nicht: Für $b_n=b_{n-1}b_{n-2}$ ist $b_n^2=W_n(3)$. Dieser Fall ist
+offen.
 Das ist ein Papierbeweis, nicht formalisiert.
 
 **Literatur.** S52 dürfte Elliotts Theorem 1.5/1.6 (INTEGERS 14, 2014)
@@ -349,8 +353,8 @@ Permutationsränge beim Übergang von $S_N$ zu $S_{N+1}$ verhalten.
 - Goodstein-Folgen mit gemischter Basis, mit Längenrekursion und
   Stufensprung. Vorbehalt: Meskens–Weiermann 2015 haben wir nicht
   gelesen.
-- die Umkehrung „Gestaltprodukt in ℕ ⇒ affine Rekursion“ als
-  Charakterisierung. Sie ist elementar.
+- die Umkehrung „gradtreues Gestaltprodukt in ℕ ⇒ affine Rekursion“
+  als Charakterisierung. Sie ist elementar.
 
 ## Quellen
 

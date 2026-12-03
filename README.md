@@ -5,6 +5,7 @@
 **➔ Das Buch (Deutsch, Original): [`buch/main.pdf`](buch/main.pdf)**
 **➔ The book (English translation): [`book/main.pdf`](book/main.pdf)**
 **➔ The paper (English preprint): [`paper/main.pdf`](paper/main.pdf)**
+**➔ Part II, December 2026 (English): [`paper/part2.pdf`](paper/part2.pdf)**
 **➔ Lean-4-Formalisierung der Kernsätze: [`lean/`](lean/)** [![Lean](https://github.com/christianbuerckert/horimetrik/actions/workflows/lean.yml/badge.svg)](https://github.com/christianbuerckert/horimetrik/actions/workflows/lean.yml)
 
 Langzeitarchiviert auf Zenodo: [10.5281/zenodo.21400755](https://doi.org/10.5281/zenodo.21400755).
@@ -57,7 +58,8 @@ Arbeitsdokumente, aus denen das Buch entstanden ist.
 | `programme/experiments_*.py` | Datierte Experimentskripte — Enumeration und Verifikation zu den einzelnen Sätzen (reine Python-3-Standardbibliothek; `experiments_oeis_bfiles.py` braucht NumPy) |
 | `lean/` | Lean-4-Formalisierung (Mathlib) der Kernsätze: Codierung S1–S4, die beiden reinen Halbringe S11/S16, Seitentreue S18/S31, dreiseitige Seitentreue S29/S30, Inversionsfolgen S44; maschinell geprüft, CI bei jedem Push |
 | `oeis/` | Einreichfertige Entwürfe und verifizierte b-Files der neun Zählfolgen des Buchs (A-Nummern werden nach Vergabe nachgetragen) |
-| `paper/` | Eigenständiges englisches Preprint: die Hauptresultate mit vollständigen Beweisen im Anhang (12 Seiten) |
+| `paper/` | Eigenständiges englisches Preprint: die Hauptresultate mit vollständigen Beweisen im Anhang (12 Seiten); dazu Teil 2, `part2.pdf`, vom Dezember 2026 (Lean, allgemeine Basen, Einordnung in bekannte Mathematik) |
+| `basen.md`, `einbettung.md` | Arbeitsdokumente vom Dezember 2026: Horimetrik für allgemeine Basisfolgen; Einbettung in Ordinalzahlen, Goodstein-Folgen, Injektionsmengen, q-Analoga und Permutationsränge |
 | `fachtext/` | Kompakter Fachtext ohne Erzählung — deutsch (`main.pdf`) und englisch (`main-en.pdf`) |
 | `HORIMETRIK_0_1.md` | Kanonische Spezifikation (Arbeitsentwurf mit Anhängen A–J) |
 | `REGISTER.md` | Ergebnisregister: jede Aussage mit stabiler ID, Status und Zielort im Buch |

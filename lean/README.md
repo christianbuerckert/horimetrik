@@ -143,8 +143,11 @@ classification as one theorem (`exactly_two_worlds`, with a proof that
 the hypotheses are not vacuous), and the inversion-sequence picture
 (S44: Lehmer code, level counts $r\cdot r!$ on $S_{n+1}$), and the
 mixed cases with structure-carried ⊕ for **arbitrary base sequences**
-$b_j\ge2$ (`Basen.lean`, S48 point 1): side fidelity is not a property of
-factorials but of every mixed-radix system.
+$b_j\ge2$ (`Basen.lean`, S48 point 1): these cases fail for every base
+sequence, not only for factorials. `Ordnung.lean` shows that shapes are
+ordinals below $\omega^\omega$, that the value is the rank within a
+horizon, and that Goodstein sequences for non-decreasing mixed bases
+terminate (S49, S50).
 Every theorem depends only on `propext`, `Classical.choice` and
 `Quot.sound`. To check that the right things are proved, read
 `Horimetrik/Basic.lean` and the theorem statements; the translation

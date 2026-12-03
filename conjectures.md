@@ -250,8 +250,9 @@ kleinen endlichen Zeugen.
 
 ## V15′ — Wert-⊕ mit Bruch-⊗ (offen, 03.12.2026)
 
-Im Dezimalsystem ist Wert-⊕ mit Bruch-⊗ distributiv
-(Festkommaarithmetik), bei b_j → ∞ nie (Fable, Skizze). Vermutung:
+Im Dezimalsystem ist Wert-⊕ mit Bruch-⊗ distributiv erfüllbar (das ⊗
+(n+m, xy) ist zugleich wert- und bruchgetragen; Festkommaarithmetik,
+wie hier zuerst stand, ist das nicht), bei b_j → ∞ nie (Fable, Skizze). Vermutung:
 distributiv erfüllbar genau dann, wenn eine zugleich wert- und
 bruchgetragene Multiplikation existiert. Zu prüfen an 2,3,2,3,… und an
 unbeschränkten Folgen mit endlichem liminf. Details in `basen.md`.

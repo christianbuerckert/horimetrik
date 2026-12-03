@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[british]{babel}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{satz}{Theorem}
+\renewcommand{\thesatz}{\Alph{satz}}
+\newtheorem{prop}[satz]{Proposition}
+
+\newcommand{\ff}[2]{#1^{\underline{#2}}}
+\newcommand{\qbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{q}}
+
+\title{Horimetrik, Part II:\\
+Machine-Checked Proofs, General Bases,\\
+and the Place of the Theory in Known Mathematics}
+\author{Christian Felix Bürckert\thanks{\raggedright Email:
+\texttt{christian@buerckert.eu}. Repository:
+\texttt{github.com/christianbuerckert/horimetrik}. Licence: CC\,BY\,4.0.}}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+This second part reports what has happened since the first part, the
+preprint of 14~July 2026~\cite{P}. It is a progress report, and
+further parts may follow. Two of its three main results, the dual
+semirings and the side-fidelity theorem, are now machine-checked in
+Lean~4; the limit-space theorem, the depth law and the horizon
+calculus are not. For base sequences tending to infinity the
+side-fidelity theorem extends beyond the factorial system, one half
+machine-checked and the other on paper only. And the theory has been
+placed in known mathematics, which turned out to be sobering: several
+objects of the preprint are known under other names.
+Section~\ref{sec:new} lists what, as far as I could determine, remains
+new.
+
+The theorems and propositions below are marked as \emph{Lean}
+(machine-checked) or \emph{paper} (proved on paper only); individual
+claims carry the note \emph{computed} where they rest on enumeration.
+Details are in the repository: \texttt{lean/}, and the working
+documents \texttt{basen.md} and \texttt{einbettung.md} (in German).
+
+\section{Machine-checked proofs}
+
+The directory \texttt{lean/} contains Lean~4/Mathlib proofs of 67
+theorems. They depend only on the three standard axioms, which
+continuous integration checks. This settles open question~(7) of the
+preprint. Covered are the encoding theorems, the product formula, both
+arithmetics, the side-fidelity theorem in all its forms including the
+three-sided version with the fraction identity, and the
+inversion-sequence picture. The classification is also stated as one
+theorem (\texttt{exactly\_two\_worlds}). A companion theorem shows
+that, in the factorial system, each carrying property that occurs as a
+hypothesis (value- and structure-carried $\oplus$ and $\otimes$,
+fraction-carried $\otimes$) is satisfiable on its own, so the
+impossibility statements are not vacuous. Four by-products:
+
+\begin{itemize}
+\item \emph{One-point principle} (Lean). If $k\cdot A$ is
+  representable in $H_T$ and $A(T{+}1)=k\ge1$, then $A$ is the constant
+  $k$. Uniqueness of the representation decides a polynomial identity
+  at a single point. This replaces the limit steps in the proofs of
+  the side-fidelity theorem and of the cases with structure-carried
+  $\oplus$ in Appendix~C. The value--fraction case still needs a chain
+  whose length depends on the operations.
+\item \emph{Finite witnesses} (Lean). For structure-carried $\oplus$
+  with value-carried $\otimes$, one explicit left instance and one
+  explicit right instance of distributivity cannot both hold:
+  $u\otimes(g\oplus g)=(u\otimes g)\oplus(u\otimes g)=(u\oplus u)\otimes g$
+  with $u=(1;1)$ and $g=(2;X)$. With fraction-carried $\otimes$ the
+  single instance $u\otimes(u\oplus u)=(u\otimes u)\oplus(u\otimes u)$
+  fails.
+\item \emph{The height $\sigma$ as a permutation statistic} (paper;
+  computed for all permutations up to $S_8$). Under the Lehmer code of
+  the preprint, $\sigma(\pi)=\max(0,\,n-f(\pi))$ for $\pi\in S_{n+1}$,
+  where $f(\pi)$ is the number of leading fixed points. The leading
+  zero prepends a fixed point to $\pi$. This answers the question left
+  open in Section~10 of the preprint, and the answer is a known,
+  simple statistic.
+\item \emph{Erratum.} In Appendix~F of the preprint, the parenthesis
+  ``the digits above position $r$ are forced to be zero'' should read:
+  the leading positions $i\le n-r$ are forced to be zero. The count
+  $r\cdot r!$ is not affected.
+\end{itemize}
+
+\section{General base sequences}
+
+Let $b=(b_1,b_2,\ldots)$ with integers $b_j\ge2$. The horizon $H_n^b$
+consists of the strings $a_1\cdots a_n$ with $0\le a_i<b_i$, with value
+$V_n(a)=\sum_i a_i\prod_{j=i+1}^{n}b_j$. Writing $c_d=a_{n-d}$ for the
+shape,
+\[
+V_n=\sum_d c_d\,W_n(d),\qquad W_n(d)=b_n\,b_{n-1}\cdots b_{n-d+1}.
+\]
+The preprint is the case $b_j=j+1$, where $W_n(d)=\ff{(n+1)}{d}$. As
+there, the horizon of a result is free. An addition is
+\emph{value-carried} if the values add, \emph{structure-carried} if
+the shapes add, and \emph{fraction-carried} if the fractions
+$V_n/(b_1\cdots b_n)$ add. A multiplication is value-carried or
+fraction-carried if the values or the fractions multiply. It is
+structure-carried if
+$\sum_d c_{x\otimes y,d}\,W_n(d)=\bigl(\sum_d c_{x,d}W_n(d)\bigr)\bigl(\sum_d c_{y,d}W_n(d)\bigr)$
+for all sufficiently large $n$.
+
+\begin{satz}[Lean; every base sequence]\label{thm:A}
+\leavevmode
+\begin{enumerate}
+\item The representation is unique, and $V_n<b_1\cdots b_n$.
+\item There is no fraction-carried addition.
+\item For structure-carried $\oplus$ with value-carried $\otimes$, one
+  explicit left instance and one explicit right instance of
+  distributivity cannot both hold. In particular the pair is never
+  distributive on both sides.
+\item Structure-carried $\oplus$ with fraction-carried $\otimes$ is
+  never left-distributive.
+\end{enumerate}
+\end{satz}
+
+\noindent
+The witness for (3) is $a=(2;\,c_0=b_2-1,\,c_1=1)$: doubling it
+overflows the last digit, so $a\oplus a$ has to move to a horizon
+whose last base exceeds $b_2$. For bounded bases, for instance in the
+decimal system, no structure-carried $\oplus$ exists, and (3) and (4)
+hold vacuously.
+
+\begin{prop}[paper; not formalised]\label{prop:B}
+\leavevmode
+\begin{enumerate}
+\item There exist a value-carried $\oplus$ and a structure-carried
+  $\otimes$ satisfying left distributivity if and only if
+  $(b_j)_{j\ge2}$ is constant.
+\item If $b_j\to\infty$, value-carried $\oplus$ with fraction-carried
+  $\otimes$ is never left-distributive. Together with (1) and
+  Theorem~\ref{thm:A}: if $b_j\to\infty$, no mixed system satisfies
+  both distributive laws.
+\item For unbounded $b$, a structure-carried product with coefficients
+  in $\mathbb N$ that does not raise the degree (shapes of degree $d$
+  and $e$ multiply to degree at most $d+e$) exists if and only if
+  $b_n=\alpha+q\,b_{n-1}$ for $n\ge3$, with integers $\alpha\ge0$,
+  $q\ge1$.
+\end{enumerate}
+\end{prop}
+
+\noindent
+Side fidelity is therefore not a property of factorials: it holds
+whenever $b_j\to\infty$. For bounded non-constant bases the
+value--fraction case is open. In the decimal system value and shape
+coincide, and a value-carried $\oplus$ and a fraction-carried
+$\otimes$ can be distributive: take
+$(n,x)\oplus(m,y)=(\max(n,m)+1,\,x+y)$ and
+$(n,x)\otimes(m,y)=(n+m,\,xy)$; this product is value-carried and
+fraction-carried at once. Without the degree condition, (3) is open:
+for $b_n=b_{n-1}b_{n-2}$ one has $b_n^2=W_n(3)$, so the square of the
+shape $X$ can leave degree~2. Proposition~\ref{prop:B} has not been
+checked by Lean or by a specialist and should be read with that in
+mind.
+
+\section{The place of the theory in known mathematics}
+
+\subsection{Ordinals below $\omega^\omega$}
+
+Send a shape to the ordinal
+$\alpha(c)=\omega^{D}c_D+\cdots+\omega\,c_1+c_0<\omega^\omega$ in
+Cantor normal form.
+
+\begin{satz}[Lean; every base sequence]\label{thm:C}
+Within one horizon the order of the values is the order of these
+ordinals, and
+$V_n(c)=\#\{c'\in H_n^b:\alpha(c')<\alpha(c)\}$.
+\end{satz}
+
+\noindent
+That the value is the rank is the usual lexicographic property of a
+positional system. The point is the reading it allows. In the
+factorial system let $\sigma(c)=\max_{c_d>0}(d+c_d)$ and $\sigma(0)=0$.
+Then $\sigma$ satisfies the finiteness condition that~\cite{BCW}
+require of a norm: for every $n$ only finitely many ordinals have norm
+at most $n$. It is of maximum type and not additive like the norms
+studied there. The horizon $H_n$ is the ball $\{\sigma\le n\}$ and has
+$(n+1)!$ elements. The two extensions of the preprint become the
+following.
+\begin{itemize}
+\item The leading zero is the inclusion of balls. It fixes the
+  ordinal, and the limit is $\omega^\omega$.
+\item The value-preserving lift fixes the rank, and the limit is
+  $\omega$.
+\end{itemize}
+Structure-carried addition is the natural (Hessenberg) sum. The
+structure product is not the natural product, because it multiplies in
+the basis $\ff Xd$ and not in $X^d$. The semiring of ordinals below
+$\omega^\omega$ under natural sum and natural product, that is
+$\mathbb N[\omega]$, embeds via $\omega\mapsto X$ as a proper
+subsemiring of the structure semiring, since
+$X^d=\sum_k S(d,k)\,\ff Xk$ has non-negative coefficients. This
+embedding is not inverse to $\alpha$: it sends $\omega^2$ to
+$X^2=\ff X2+X$, whose ordinal is $\omega^2+\omega$. In this language
+side fidelity says: if one operation is taken from rank arithmetic and
+the other from the ordinal side (natural sum, or the structure
+product), the pair is never distributive, whatever horizon rule is
+chosen. As far as I could find, $\sigma$ has not been studied as a
+norm on the ordinals below $\omega^\omega$; in this form the second
+half of open question~(6) remains open. The first half ($\Gamma_T$) is
+not touched here.
+
+\subsection{Goodstein sequences}
+
+A \emph{Goodstein step} keeps the shape, raises the horizon by one (a
+leading zero) and then subtracts one from the value. For base $k$ with
+weights $k^d$ this is the weak Goodstein process. Here the weights are
+falling factorials, or $W_n(d)$ in general. Footnote~1 of~\cite{FDW}
+remarks that Goodstein processes with mixed bases could be of
+interest; I read this as including positional systems like the present
+one.
+
+\begin{satz}[Lean]\label{thm:D}
+For every non-decreasing base sequence, every such sequence reaches
+$0$.
+\end{satz}
+
+\noindent
+By Theorem~\ref{thm:C} a step decreases the ordinal. For the lengths
+(paper; computed against step-by-step simulation), note that every
+step raises the horizon by one. Let $F_d(n)$ be the final horizon when
+starting in horizon $n$ from the shape with $c_d=1$ and all other
+coefficients zero ($d<n$). Then
+\[
+F_0(n)=n+1,\qquad F_d(n)=F_{d-1}^{\,b_{n+2-d}}(n),
+\]
+where the exponent denotes iteration. In the factorial system
+$F_1^{\,c}(n)=2^c(n+2)-2$ and $F_2(n)=(n+2)\,2^{n+1}-2$. For the
+classical weak process let $G_d(k)$ be the final base when starting
+from $k^d$ in base $k$; then $G_d(k)=G_{d-1}^{\,k+1}(k)$ and
+$G_2(k)=(k+1)\,2^{k+1}-1$. In the coordinates $h=n+2$ and $h=k+1$ the
+recursions read $\tilde F_d(h)=\tilde F_{d-1}^{\,h+1-d}(h)$ and
+$\tilde G_d(h)=\tilde G_{d-1}^{\,h}(h)$. These are Hardy functions at
+$\omega^d$ with respect to $\omega^d[h]=\omega^{d-1}(h+1-d)$ and
+$\omega^d[h]=\omega^{d-1}h$. So for each fixed $d$ the factorial
+process sits at the same level as the classical one. For exponentially
+growing bases such as $b_j=2^j$ the functions lie one level higher:
+$F_1$ is exponential and $F_2$ a tower. Where the threshold lies I do
+not know. I have not read~\cite{MW}, which treats Goodstein sequences
+with slowly changing bases and may be relevant. The lengths in the
+factorial system, starting from the value $m=0,1,2,\ldots$ in its
+smallest horizon, begin $0,1,2,4,6,8,9,11,15,19,23,27,75,187$.
+
+\subsection{Sets of injections}
+
+The structure semiring consists of the polynomials with coefficients
+in $\mathbb N$ in the falling-factorial basis. It counts a familiar
+object: $\ff Xd$ is the number of injections $[d]\to X$, the shape
+$\sum c_d\,\ff Xd$ counts
+$\bigsqcup_d c_d\times\mathrm{Inj}([d],X)$, and the product formula of
+the preprint is the decomposition of
+$\mathrm{Inj}([d],X)\times\mathrm{Inj}([e],X)$ into copies of
+$\mathrm{Inj}([d{+}e{-}k],X)$ with multiplicity
+$\binom dk\binom ek k!$. These are the sets underlying the free
+FI-modules $M(d)$ of~\cite{CEF}. In the framework of~\cite{HS} they
+appear as the transitive $S_\infty$-sets $\Omega^{[d]}$ with the
+measures $\mu_t(\Omega^{[d]})=\ff td$. The value is $V_n=\mu_{n+1}$,
+and the leading zero passes from $\mu_t$ to $\mu_{t+1}$. This placement
+covers the structure semiring and the evaluation only. Horizons and
+digit bounds, on which side fidelity rests, have no counterpart there
+that I know of.
+
+\subsection{$q$-analogues}
+
+If $b_n=\alpha+q\,b_{n-1}$ for $n\ge2$, then with $x=b_n$ and
+$[i]_q=1+q+\cdots+q^{i-1}$, for $n\ge d+e$,
+\[
+W_n(d)=q^{-\binom d2}\prod_{i<d}\bigl(x-\alpha[i]_q\bigr),\qquad
+W_n(d)\,W_n(e)=\sum_k\alpha^k q^{(d-k)(e-k)}\qbin dk\qbin ek[k]_q!\;
+W_n(d{+}e{-}k)
+\]
+(paper, by induction with the $q$-Pascal rule; computed for
+$d\le e\le4$). So the weights are rescaled $q$-falling factorials.
+Conversely, if $X\cdot X$ is a combination of weights of degree at
+most $2$, then $b_n^2=\lambda_2b_nb_{n-1}+\lambda_1b_n+\lambda_0$
+gives $b_n\mid\lambda_0$ for all $n$, hence $\lambda_0=0$ for unbounded
+$b$, and the recursion follows. For $b_j=[j+1]_q$ with $q$ a prime
+power, the weight $W_n(d)$ is the number of partial flags
+$V_1\subset\cdots\subset V_d$ with $\dim V_i=i$ in
+$\mathbb F_q^{\,n+1}$, and $|H_n|=[n+1]_q!$ is the number of complete
+flags (computed for small cases). This is the $q$-analogue of
+injections and permutations. The product formula is probably
+Theorems~1.5 and~1.6 of~\cite{E} in another normalisation; I have not
+compared them in detail.
+
+\subsection{Ranking permutations}
+
+The linear-time unranking algorithm \texttt{unrank1} of Myrvold and
+Ruskey~\cite{MR} swaps $\pi[N{-}1]$ with $\pi[r\bmod N]$ and continues
+with $\lfloor r/N\rfloor$. The successive remainders are exactly the
+shape coefficients $c_0,c_1,\ldots$ of $r$ in the horizon $N-1$
+(computed for all $r$ and $N\le8$). So the rank is the value, and the
+digits are the choices of a Fisher--Yates shuffle. If one swaps
+$\pi[N{-}1]$ with $\pi[N{-}1{-}(r\bmod N)]$ instead, the leading zero
+becomes ``the same transpositions in the larger group'': it prepends a
+fixed point to $\pi$ (paper; computed for $N\le7$). I found no
+application in which the behaviour of ranks under
+$S_N\subset S_{N+1}$ matters.
+
+\section{What is known and what may be new}\label{sec:new}
+
+\emph{Known:} mixed-radix systems, and that the value is the rank; the
+digit system itself (it is the rank system of~\cite{MR}); the height
+$\sigma$ on permutations (it counts leading fixed points); the
+linearisation of falling factorials and its reading through
+injections; norms and the well-ordering of $\omega^\omega$; weak
+Goodstein sequences and their Hardy lengths (see e.g.~\cite{FDW});
+very likely the $q$-product formula~\cite{E}.
+
+\emph{Possibly new,} as far as a literature search on 3~December 2026
+went: the side-fidelity theorem itself, for the factorial system and,
+by Theorem~\ref{thm:A} and Proposition~\ref{prop:B}, for bases with
+$b_j\to\infty$; the reading of the horizons as balls of
+$\omega^\omega$ for $\sigma$; and Goodstein sequences for mixed-radix
+systems with their length recursion (caveat: I have not
+read~\cite{MW}). None of this is deep, and the proofs are short. I
+would be grateful for pointers to places where these statements
+already appear.
+
+\section*{Acknowledgements}
+As for the preprint, the mathematics was developed in close
+collaboration with Claude (Anthropic), which also wrote the Lean
+proofs and carried out the literature search. Statements not checked
+by Lean were reviewed adversarially, but not by a human specialist.
+Responsibility for the content rests with the author.
+
+\begin{thebibliography}{9}
+\bibitem{P} C.~F. Bürckert: \emph{Horimetrik: Value and Structure in a
+Positional Number System with Finite Factorial Horizons}, preprint,
+14~July 2026, \texttt{paper/main.pdf} in the repository,
+doi:10.5281/zenodo.21400755.
+\bibitem{BCW} W.~Buchholz, A.~Cichon, A.~Weiermann: \emph{A uniform
+approach to fundamental sequences and hierarchies}, Math.\ Logic
+Quarterly 40 (1994), 273--286.
+\bibitem{CEF} T.~Church, J.~S. Ellenberg, B.~Farb: \emph{FI-modules and
+stability for representations of symmetric groups}, arXiv:1204.4533.
+\bibitem{E} J.~Elliott: \emph{Newton basis relations and applications
+to integer-valued polynomials and $q$-binomial coefficients},
+INTEGERS 14 (2014), \#A38.
+\bibitem{FDW} D.~Fernández-Duque, A.~Weiermann: \emph{A walk with
+Goodstein}, Bull.\ Symb.\ Log.\ 30 (2024), arXiv:2004.09110.
+\bibitem{HS} N.~Harman, A.~Snowden: \emph{Oligomorphic groups and
+tensor categories}, arXiv:2204.04526.
+\bibitem{MW} F.~Meskens, A.~Weiermann: \emph{Classifying phase
+transition thresholds for Goodstein sequences and hydra games}, in:
+Gentzen's Centenary, Springer, 2015. (Not read; cited after~\cite{FDW}.)
+\bibitem{MR} W.~Myrvold, F.~Ruskey: \emph{Ranking and unranking
+permutations in linear time}, Inf.\ Process.\ Lett.\ 79 (2001),
+281--284.
+\end{thebibliography}
+
+\end{document}

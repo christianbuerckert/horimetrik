@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.33, 3. Dezember 2026, Teil 2 zum Paper und zwei Korrekturen
+
+- **Neu `paper/part2.pdf`** (englisch, Teil 2 zum Preprint): Lean-Stand, allgemeine
+  Basen, Einordnung in bekannte Mathematik, mit der Liste „bekannt /
+  vermutlich neu“
+- **Korrektur zu 0.30 (S48, Punkt 4):** Die Charakterisierung
+  „Gestaltprodukt genau bei affiner Rekursion“ ist nur für gradtreue
+  Produkte bewiesen. Ohne Gradbedingung ist sie offen
+  (b_n = b_{n−1}·b_{n−2} gibt b_n² = W_n(3))
+- **Korrektur zu 0.30 (Punkt 7, V15′):** Wert-⊕ mit Bruch-⊗ ist im
+  Dezimalsystem distributiv erfüllbar, aber keine
+  Festkommaarithmetik; das ⊕ richtet das Komma nicht aus
+- Beide Fehler fand das Gegenlesen von Teil 2 durch Fable; dazu
+  mehrere abgeschwächte Formulierungen (README der Lean-Dateien,
+  `einbettung.md` E4)
+
 ## 0.32, 3. Dezember 2026, Einbettung in bekannte Mathematik
 
 - **Neues Arbeitsdokument `einbettung.md`:** Wo die Horimetrik in der

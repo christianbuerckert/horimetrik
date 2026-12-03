@@ -101,9 +101,13 @@ denen sie sich überschneiden.
 3. **Für $b_j\to\infty$** ist Wert-⊕ mit Bruch-⊗ nie linksdistributiv.
    Damit gilt: **Wachsen die Basen ins Unendliche, ist kein gemischtes
    System distributiv.** Monotonie und $b_1=2$ werden nicht gebraucht.
-4. Ein **Gestaltprodukt** gibt es bei unbeschränktem $b$ genau dann,
+4. Ein **gradtreues Gestaltprodukt** (Grad $d$ mal Grad $e$ ergibt
+   höchstens Grad $d+e$) gibt es bei unbeschränktem $b$ genau dann,
    wenn $b_n=\alpha+q\,b_{n-1}$ für $n\ge3$ gilt (affine Rekursion,
-   $\alpha,q\in\mathbb N$, $q\ge1$). Darunter fallen $b_j=\alpha j+\beta$
+   $\alpha,q\in\mathbb N$, $q\ge1$). *Korrektur vom 03.12.2026:* Ohne
+   die Gradbedingung ist die Richtung „nur dann“ nicht bewiesen. Für
+   $b_n=b_{n-1}b_{n-2}$ ist $b_n^2=W_n(3)$, das Quadrat von $X$ verlässt
+   also den Grad 2. Darunter fallen $b_j=\alpha j+\beta$
    und $b_j=A q^j-\alpha/(q-1)$. Bei $(j+1)^2$, Fibonacci und
    $\lfloor\sqrt j\rfloor+2$ gibt es keins.
 5. **Gestalt-⊕ ist total** genau dann, wenn es beliebig lange Fenster
@@ -112,11 +116,15 @@ denen sie sich überschneiden.
 6. **Bruch-⊗ existiert** genau dann, wenn jede Primzahl, die ein $b_j$
    teilt, unendlich viele $b_j$ teilt.
 7. Im **Dezimalsystem ist Wert-⊕ mit Bruch-⊗ distributiv**:
-   $\oplus=(\max+1,\,x+y)$, $\otimes=(n+m,\,xy)$. Das ist gewöhnliche
-   Festkommaarithmetik.
+   $\oplus=(\max+1,\,x+y)$, $\otimes=(n+m,\,xy)$. Dieses ⊗ ist zugleich
+   wert- und bruchgetragen. *Korrektur vom 03.12.2026:* Festkommaarithmetik
+   ist das nicht, denn das ⊕ addiert die Ziffernfolgen ohne
+   Kommaausrichtung: $(1;5)\oplus(2;25)=(3;30)$.
 
 **Hauptsatz-Vorschlag** (ersetzt V15): Genau zwei Rechenwelten gibt es
-genau dann, wenn $b$ unbeschränkt und affin-rekursiv ist. Bei
+genau dann, wenn $b$ unbeschränkt und affin-rekursiv ist. Das gilt
+vorerst nur für gradtreue Gestaltprodukte, siehe die Korrektur in
+Punkt 4; ohne die Gradbedingung ist es offen. Bei
 $b_j\to\infty$ ohne affine Rekursion gibt es die Wertwelt und eine nur
 additive Gestaltwelt. Bei konstanter Basis gibt es eine Welt, in der
 Wert, Gestalt und Bruch zusammenfallen. Das Fakultätssystem ist der
