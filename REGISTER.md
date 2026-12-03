@@ -4,6 +4,9 @@ Zentrale Tafel aller Ergebnisse. Jede Zeile hat eine stabile ID, einen
 Status und einen Zielort im Buch. Neue Ergebnisse werden hier
 eingetragen, bevor sie irgendwo anders verwendet werden.
 
+Seit 0.28 (Dezember 2026) sind D1–D4, S1–S4, S11, S15, S16, S18, S29–S31
+und S44 zusätzlich in Lean 4 maschinell geprüft (`lean/README.md`).
+
 Statuscodes: **bewiesen** · **Skizze** (Beweisidee vorhanden, Ausarbeitung
 fehlt) · **vermutet** · **widerlegt** · **verworfen** · **offen**
 

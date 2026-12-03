@@ -14,7 +14,8 @@ abstract: >-
   leading zeros, a value/shape duality with two projectors to the
   same identity element, a side fidelity theorem forbidding mixed
   arithmetics, a horizon calculus with exact growth laws, and nine
-  integer sequences submitted to the OEIS. Text CC BY 4.0, programs
+  integer sequences submitted to the OEIS. The core theorems are
+  machine-checked in Lean 4 with Mathlib. Text CC BY 4.0, programs
   MIT. Written with mathematical collaboration by Claude (Anthropic)
   and ideas contributed by GPT (OpenAI).
 keywords:
@@ -26,6 +27,8 @@ keywords:
   - inversion sequences
   - integer sequences
   - OEIS
+  - Lean 4
+  - formal verification
 license: CC-BY-4.0
 doi: 10.5281/zenodo.21400755
 repository-code: "https://github.com/christianbuerckert/horimetrik"
@@ -34,4 +37,4 @@ identifiers:
     value: 10.5281/zenodo.21400755
     description: "Zenodo archive (books and paper)"
 date-released: "2026-07-14"
-version: "0.27"
+version: "0.28"

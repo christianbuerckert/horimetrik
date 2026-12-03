@@ -1,0 +1,31 @@
+name: Lean
+
+on:
+  push:
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean.yml'
+  pull_request:
+    paths:
+      - 'lean/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+      - name: Check axioms (fails on sorry or any non-standard axiom)
+        working-directory: lean
+        run: |
+          lake env lean scripts/Axiome.lean | tee axioms.txt
+          ok='^.Horimetrik\.[^ ]+. (depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]|does not depend on any axioms)$'
+          if grep -vE "$ok" axioms.txt; then
+            echo "::error::Unexpected axioms or output (see lines above)"
+            exit 1
+          fi
+          echo "All $(wc -l < axioms.txt) theorems use only standard axioms."

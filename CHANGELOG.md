@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.28, 3. Dezember 2026, Lean-4-Formalisierung der Kernsätze
+
+- **Neuer Ordner `lean/`:** Lean 4 + Mathlib (v4.36.0), 1.400 Zeilen,
+  kein `sorry`, alle 29 Hauptsätze nur auf den Standardaxiomen
+  (`propext`, `Classical.choice`, `Quot.sound`); Übersicht und
+  Übersetzungsentscheidungen in `lean/README.md`
+- **Formalisiert:** D1–D4; S1–S4 (Bijektion, Auswertungssatz,
+  Produktformel der fallenden Fakultäten, Darstellbarkeit); S11, S15,
+  S16 (Wert- und Strukturhalbring, Dualität); S18 und S31
+  (Seitentreue, Fälle A, B, B nichtkommutativ); S29 und S30
+  (dreiseitige Seitentreue); S44 (Inversionsfolgen, Lehmer-Code,
+  Niveauzählung r·r!, σ als Permutationsstatistik)
+- **Befund:** alle formalisierten Aussagen halten unverändert.
+  S30 hat einen kürzeren Beweis als im Buch: m = 2 und die
+  Eindeutigkeit der Hori-Darstellung ersetzen Asymptotik und
+  Schubfachargument
+- **CI** (`.github/workflows/lean.yml`): baut bei jedem Push und
+  bricht ab, sobald ein Satz an `sorry` oder einem fremden Axiom hängt
+
 ## 0.27.1, 23. August 2026, Linkfix — Buch-PDFs wieder unter kanonischem Namen
 
 - Die Buch-PDFs waren nach der Veröffentlichung in „buch 07-2027.pdf"
