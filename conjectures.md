@@ -225,3 +225,18 @@ lokal (Strukturseite) und nur global (Wertseite). Passend dazu sind
 die reinen Wertgleichungen punktweise lösbar, teils über
 Pell-Gleichungen (Buch Kap. 5, Spezifikation zu V9′).
 
+### V13 beantwortet (03.12.2026)
+
+σ ist unter dem Lehmer-Code eine einfache, klassische Statistik:
+σ(π) = max(0, n − f(π)), wobei f(π) die Länge des längsten Präfixes
+von Fixpunkten ist (π ∈ S_{n+1}, 0-basiert π(i) = i). Grund: Die
+strukturtreue Erweiterung Z (führende Null) macht aus e = (0, a) die
+Folge (0, 0, a), und das ist der Lehmer-Code von 1 ⊕ π (Fixpunkt
+voranstellen, Rest verschieben). Mit S4 gilt {σ ≤ r} = Z^{n−r}(H_r),
+also genau die Permutationen, die die ersten n−r Punkte festhalten;
+die Niveauzählung r·r! ist |S_{r+1}| − |S_r|. Exhaustiv geprüft für
+alle Permutationen bis S_8. Einordnung: Der Strukturhorizont ist in
+der Sprache der Permutationen eine Umbenennung; die Substanz der
+Horimetrik liegt im Zusammenspiel der Identitäten unter Arithmetik,
+nicht in σ selbst.
+

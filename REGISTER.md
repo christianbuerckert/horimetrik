@@ -100,7 +100,7 @@ Details in `conjectures.md`.
 | V10′ | Einseitig (nur links) distributiver, nichtkommutativer Mischfall B: erfüllbar? | offen (03.12.2026: die Links-Kette ist widerspruchsfrei, eine Konstruktion fehlt) |
 | V11 | Interchange-Defekt: \(\Omega(h)\ge0\) | **BEWIESEN** als Satz S27 (Anhang F.8) |
 | V12 | Dreiseitige Seitentreue (Wert/Gestalt/Bruch) | **BEWIESEN** (S29 + S30, Anhang G.4/G.5) — die Seitentreue ist eine Trilogie |
-| V13 | Entspricht \(\sigma\) unter der Inversionsfolgen-Bijektion einer klassischen Permutationsstatistik? | offen (S44 gibt Formel + Verteilung \(r\cdot r!\), aber keine Identifikation) |
+| V13 | Entspricht \(\sigma\) unter der Inversionsfolgen-Bijektion einer klassischen Permutationsstatistik? | **beantwortet: ja, einer einfachen** (03.12.2026): \(\sigma(\pi)=\max(0,\,n-f(\pi))\), \(f\) = Länge des Fixpunkt-Präfixes von \(\pi\in S_{n+1}\). Skizze: \(Z\) (führende Null) entspricht \(\pi\mapsto 1\oplus\pi\), mit S4 ist \(\{\sigma\le r\}=Z^{n-r}(H_r)\). Exhaustiv bis \(S_8\); Lean steht aus |
 | V14 | Die Wert-⊕-Mischfälle (S18 A, S29) haben keine endlichen Zeugen: jede endliche Menge von Distributivitätsinstanzen ist erfüllbar | vermutet (03.12.2026, Fable-Review; Gegenstück zu S46) |
 
 ## Gegenbeispiele
