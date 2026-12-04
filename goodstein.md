@@ -10,8 +10,8 @@ und zieht dann vom Wert eins ab (`einbettung.md`, E2).
 - **Papier:** Beweis aus dieser Arbeitssitzung (Fable), numerisch
   kontrolliert. Ein unabhängiges Gutachten (Opus, 04.12.2026) hat beide
   Ausarbeitungen Schritt für Schritt geprüft und mit eigenen Skripten
-  nachgerechnet. Die Ausarbeitungen liegen noch nicht im Repo, weil die
-  Korrekturen aus dem Gutachten noch einzuarbeiten sind.
+  nachgerechnet. Die Korrekturen aus dem Gutachten sind eingearbeitet.
+  Die Ausarbeitungen liegen noch nicht im Repo.
 
 Zwei der Ideen stammen von GPT (OpenAI): das Gegenbeispiel mit
 logarithmischen Basen über einen festen Horizont und die erbliche Norm.
@@ -124,12 +124,18 @@ Stelle $\gamma$ hat den Ziffernbereich $0,\ldots,n-\sigma(\gamma)$.
   Quelle nachgelesen (Fernández-Duque und Weiermann, arXiv:2203.07758,
   Abschnitt 10).
 
-**Urteil des Gutachtens:** Der Beweis trägt mit Korrekturen. Keine
-Aussage ist falsch. Es fehlt ein Lemma, nämlich dass $h_\alpha(n)$ auch
-im Argument $n$ monoton ist; es lässt sich per Induktion über $\alpha$
-beweisen. Dazu kommen zwei kleinere Lücken in Hilfsaussagen. Die
-numerischen Tests zu den Schranken sind schwach, weil fast alle Werte
-jenseits von $10^{60}$ liegen.
+**Urteil des Gutachtens:** Der Beweis trägt mit Korrekturen, keine
+Aussage war falsch. Es fehlte ein Lemma, nämlich dass $h_\alpha(n)$
+auch im Argument $n$ monoton ist, dazu kamen zwei kleinere Lücken in
+Hilfsaussagen. Alle drei sind am 04.12.2026 geschlossen. Die Lücke
+betraf nur die obere Schranke, nicht den Weg zur Unabhängigkeit.
+
+**Stand nach der Korrektur:** Die Beweiskette bis zur Unabhängigkeit ist
+vollständig, bis auf zwei zitierte Standardsätze: den
+Klassifikationssatz und die Monotonie der Wainer-Funktionen im
+Argument. Formalisiert ist das Wachstum nicht. Die numerischen Tests zu
+den Schranken sind schwach, weil fast alle Werte jenseits von $10^{60}$
+liegen.
 
 **Einordnung:** Der beweistheoretische Gehalt ist Standard
 (normbeschränkter Abstieg in $\varepsilon_0$). Neu wäre höchstens die
@@ -138,8 +144,7 @@ insbesondere das Gestaltprodukt, überträgt sich nicht erkennbar.
 
 ## Offen
 
-- Die Korrekturen aus dem Gutachten in die Ausarbeitung zu S58
-  einarbeiten, dann ins Repo aufnehmen.
+- Die korrigierten Ausarbeitungen zu S57 und S58 ins Repo aufnehmen.
 - Omri–Weiermann 2009 und Meskens–Weiermann 2015 im Volltext lesen,
   bevor etwas als neu bezeichnet wird.
 - Das Wachstum der erblichen Fassung ist nicht formalisiert.

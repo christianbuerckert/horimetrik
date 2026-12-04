@@ -7,8 +7,8 @@
   primitiv-rekursive Schranke, Beispiel Wurzel-Basis. Zusammen mit
   S54: logarithmisch harmlos, polynomial Ackermann-artig
 - **Gutachten** (Opus) zu den Papierbeweisen S57 und S58: S57 trägt;
-  S58 trägt mit Korrekturen (ein fehlendes Monotonie-Lemma), die noch
-  einzuarbeiten sind; Klassifikationssatz für PA an der Quelle geprüft
+  S58 trägt mit Korrekturen (ein fehlendes Monotonie-Lemma), die
+  eingearbeitet sind; Klassifikationssatz für PA an der Quelle geprüft
 - **Bekanntheit:** Der Kern von S57 steht bei Kojman–Omri und
   Omri–Weiermann; in `goodstein.md` vermerkt
 - Lean prüft jetzt 97 Sätze
